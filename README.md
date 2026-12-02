@@ -1,6 +1,20 @@
 # Técnico em Informática · Senac
 
-Este acervo reúne os enunciados, os modelos e os materiais de estudo da Turma 12 de Técnico em Informática do Senac. Escolha a unidade curricular na tabela para abrir o índice de tarefas.
+Configuração fundamental para o evitar problemas como arquivos desatualizados (digite o código no terminal do VS Code ou do Git Bash)
+
+> NOTA: FAÇA OBRIGATORIAMENTE ANTES DE CRIAR UMA BRANCH PARA UMA NOVA CONTRIBUIÇÃO OU USAR O REPOSITÓRIO EM OUTRO COMPUTADOR
+
+```
+git remote add upstream <URL_DO_REPOSITORIO_ORIGINAL>   
+```
+
+Verifique se a configuração foi aplicada corretamente:
+
+```
+git remote -v
+```
+
+Descrição: Este acervo reúne os enunciados, os modelos e os materiais de estudo da Turma 12 de Técnico em Informática do Senac. Escolha a unidade curricular na tabela para abrir o índice de tarefas.
 
 **Materiais da turma** · [UC01 — 23 atividades](./UC01/README.md) · [UC02 — 14 atividades](./UC02/README.md) · [UC03 — 11 atividades](./UC03/README.md) · [UC04 — 2 atividades](./UC04/README.md)
 
