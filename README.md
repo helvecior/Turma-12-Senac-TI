@@ -73,7 +73,9 @@ Se a própria **entrega** estiver no GitHub, registre o link em `Entregas/`, jun
 
 ## Como criar uma tarefa
 
-Use o workflow **Criar pasta de tarefa** sempre que a turma precisar de uma nova pasta. A primeira tarefa de uma UC também cria a pasta da unidade. Para executar o workflow, entre no GitHub com uma conta que tenha permissão de escrita neste repositório.
+Use o workflow **Criar pasta de tarefa** sempre que a turma precisar de uma nova pasta. A primeira tarefa de uma UC também cria a pasta da unidade. Para executar o workflow, entre no GitHub com uma conta que tenha permissão de escrita neste repositório. Quando você informa o tema da atividade, o **GitHub Copilot CLI** já preenche o README da tarefa com o roteiro (objetivo, etapas, entrega e matriz de avaliação).
+
+> Configuração do Copilot (token e variáveis): [Configuracoes/copilot/LEIAME.md](./Configuracoes/copilot/LEIAME.md) · Passo a passo do workflow: [Configuracoes/copilot/PROCESSOS-WORKFLOW.md](./Configuracoes/copilot/PROCESSOS-WORKFLOW.md)
 
 ### 1. Abrir o formulário
 
@@ -81,22 +83,27 @@ Use o workflow **Criar pasta de tarefa** sempre que a turma precisar de uma nova
 2. Na barra lateral esquerda, selecione **Criar pasta de tarefa**. Você também pode [abrir o workflow diretamente](https://github.com/helvecior/Turma-12-Senac-TI/actions/workflows/createUCdirectory.yml).
 3. Acima da lista de execuções, clique em **Run workflow** (Executar fluxo de trabalho). Esse primeiro clique abre o formulário.
 
-### 2. Escolher a UC e o número
+### 2. Escolher a UC, o número e descrever a atividade
 
 | Campo | O que selecionar ou digitar | Exemplo |
 | --- | --- | --- |
 | **Branch** | Escolha `main` para publicar a pasta na branch principal da turma. | `main` |
 | **Em qual UC deseja criar a tarefa?** | Selecione a unidade no menu, de `UC01` a `UC16`. Você pode escolher uma UC cuja pasta ainda será criada. | `UC06` |
 | **Número da tarefa** | Digite o número previsto para a atividade, com dois dígitos, de `01` a `99`. | `03` |
+| **Tema da tarefa** | Opcional. Assunto da atividade. Deixe vazio para criar só o modelo do README. | `Montagem de rede local com switch e IPv4 estático` |
+| **O que os alunos devem fazer** | Opcional. Ambiente, ferramentas, etapas, regras e forma de entrega. Quanto mais concreto, melhor o roteiro. | `Três PCs por bancada, IPs 192.168.10.x, validar com ping. Entrega por Pull Request com prints.` |
+| **Links de fontes/documentos de apoio** | Opcional. Até 3 links separados por espaço. O Copilot pode consultá-los. | `https://link-1 https://link-2` |
+| **Preencher o README com o GitHub Copilot CLI** | Deixe marcado para o Copilot escrever o roteiro. Desmarque para criar só o modelo. | marcado |
 
-Confira os três campos e clique no botão **Run workflow** dentro do formulário. Com os valores do exemplo, o GitHub cria `UC06/Tarefa-03/Materiais/` e `UC06/Tarefa-03/Entregas/`. Se a pasta `UC06/` já existir, a nova tarefa entra ao lado das anteriores. O próprio workflow faz o commit e o push.
+Confira os campos e clique no botão **Run workflow** dentro do formulário. Com os valores do exemplo, o GitHub cria `UC06/Tarefa-03/Materiais/` e `UC06/Tarefa-03/Entregas/`. Se a pasta `UC06/` já existir, a nova tarefa entra ao lado das anteriores. Com o tema preenchido, o `README.md` da tarefa sai com o roteiro escrito pelo Copilot. Sem tema, sai com o modelo para preencher à mão. O próprio workflow faz o commit e o push.
 
 ### 3. Conferir a execução e usar a pasta
 
 1. Na página do workflow, abra a execução que acabou de iniciar. Aguarde a marca verde de sucesso.
 2. Volte à aba **Code**, selecione a mesma branch e abra a UC e a tarefa. No exemplo, o caminho é **UC06 → Tarefa-03**.
-3. Coloque enunciados e arquivos de apoio em **Materiais**. Coloque os trabalhos dos alunos em **Entregas**. O arquivo oculto `.gitkeep` permite que o Git registre cada subpasta antes da chegada dos primeiros documentos.
-4. Atualize o índice da UC com o nome e o link da tarefa. Se for a primeira atividade da unidade, crie o `README.md` da UC e vincule a nova unidade na tabela deste README. Os índices são mantidos pela turma.
+3. Revise o `README.md` gerado. Se houver um comentário `Revisar antes de publicar` no topo, corrija os itens apontados e apague o comentário.
+4. Coloque enunciados e arquivos de apoio em **Materiais**. Coloque os trabalhos dos alunos em **Entregas**. O arquivo oculto `.gitkeep` permite que o Git registre cada subpasta antes da chegada dos primeiros documentos.
+5. Atualize o índice da UC com o nome e o link da tarefa. Se for a primeira atividade da unidade, crie o `README.md` da UC e vincule a nova unidade na tabela deste README. Os índices são mantidos pela turma.
 
 ### Se algo der errado
 
@@ -106,6 +113,7 @@ Confira os três campos e clique no botão **Run workflow** dentro do formulári
 | A execução mostra um **× vermelho** | Abra a execução, clique em **criar-tarefa** e expanda a etapa marcada em vermelho para ler a mensagem. |
 | A mensagem indica que a pasta já existe | Abra a pasta pela aba **Code** para acrescentar o material. Se pretendia cadastrar outra tarefa, execute o workflow com o número correspondente. |
 | A mensagem pede um número com dois dígitos | Abra o formulário novamente e use, por exemplo, `03`. O intervalo aceito é de `01` a `99`. |
+| O README saiu só com o modelo, sem roteiro | Abra o resumo da execução: ele mostra o motivo (tema vazio, secret `COPILOT_GITHUB_TOKEN` ausente, token inválido ou cota do Copilot esgotada). Veja [Problemas comuns](./Configuracoes/copilot/LEIAME.md#problemas-comuns). |
 
 ## Guia de Git e GitHub
 

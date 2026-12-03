@@ -1,5 +1,8 @@
 name: Criar pasta de tarefa
 
+# Passo a passo do que este workflow faz: Configuracoes/copilot/PROCESSOS-WORKFLOW.md
+# Configuração (token do Copilot e variáveis):  Configuracoes/copilot/LEIAME.md
+
 on:
   workflow_dispatch:
     inputs:
@@ -40,14 +43,13 @@ on:
         description: "Links de fontes/documentos de apoio separados por espaço (opcional, até 3)"
         type: string
         required: false
-      Usar_IA:
-        description: "Preencher o README com IA"
+      Usar_Copilot:
+        description: "Preencher o README com o GitHub Copilot CLI"
         type: boolean
         default: true
 
 permissions:
   contents: write
-  models: read
 
 concurrency:
   group: criar-tarefa-${{ github.ref }}
@@ -56,13 +58,28 @@ concurrency:
 jobs:
   criar-tarefa:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
 
     steps:
       - name: Baixar o repositório
         uses: actions/checkout@v6
 
-      - name: Criar a pasta e gerar o README
+      - name: Preparar o Node.js
+        if: ${{ inputs.Usar_Copilot && inputs.Tema != '' }}
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Instalar o GitHub Copilot CLI
+        if: ${{ inputs.Usar_Copilot && inputs.Tema != '' }}
+        env:
+          # Versão do pacote @github/copilot (variável opcional do repositório; padrão: a mais recente).
+          VERSAO: ${{ vars.COPILOT_CLI_VERSAO || 'latest' }}
+        run: |
+          npm install --global "@github/copilot@${VERSAO}"
+          copilot --version
+
+      - name: Criar a pasta e preencher o README com o Copilot
         id: gerar
         env:
           UC: ${{ inputs.UC }}
@@ -70,17 +87,14 @@ jobs:
           TEMA: ${{ inputs.Tema }}
           INSTRUCOES: ${{ inputs.Instrucoes }}
           REFERENCIAS: ${{ inputs.Referencias }}
-          USAR_IA: ${{ inputs.Usar_IA }}
-          # Ordem de tentativa dos provedores (Settings > Secrets and variables > Actions > Variables).
-          IA_PROVEDORES: ${{ vars.IA_PROVEDORES || 'github,gemini' }}
-          IA_MODELO_GITHUB: ${{ vars.IA_MODELO_GITHUB }}
-          IA_MODELO_GEMINI: ${{ vars.IA_MODELO_GEMINI }}
-          IA_MODELO_OPENAI: ${{ vars.IA_MODELO_OPENAI }}
-          # Credenciais: o GITHUB_TOKEN é automático; as demais são secrets opcionais.
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: python3 Configuracoes/ia/gerar_tarefa.py
+          USAR_COPILOT: ${{ inputs.Usar_Copilot }}
+          # Token pessoal (fine-grained) com a permissão "Copilot Requests". O GITHUB_TOKEN automático
+          # do workflow NÃO dá acesso ao Copilot, por isso é preciso este secret.
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          # Variáveis opcionais (Settings > Secrets and variables > Actions > Variables).
+          COPILOT_MODELOS: ${{ vars.COPILOT_MODELOS }}
+          COPILOT_TENTATIVAS: ${{ vars.COPILOT_TENTATIVAS }}
+        run: python3 Configuracoes/copilot/gerar_tarefa.py
 
       - name: Publicar a tarefa
         shell: bash
