@@ -78,7 +78,7 @@ O valor do token **nunca** vai no arquivo do workflow: o arquivo é público e s
 
 Para tirar uma pessoa, apague o nome da lista e o secret dela.
 
-> O formulário do botão **Run workflow** é montado a partir do arquivo do workflow que está na `main`. Um nome acrescentado em outra branch só aparece na lista depois que a mudança chegar à `main`.
+> O formulário do botão **Run workflow** mostra os campos do arquivo do workflow da branch escolhida em **Use workflow from**. Um nome acrescentado só nesta branch aparece na lista quando ela é selecionada.
 
 ## Como usar
 
