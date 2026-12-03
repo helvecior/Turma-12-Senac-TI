@@ -1,6 +1,6 @@
-# Processos do workflow "Criar pasta de tarefa"
+# Processos do workflow "Criar tarefa"
 
-Este documento explica, etapa por etapa, o que acontece quando alguém executa o workflow **Criar pasta de tarefa** (`.github/workflows/createUCdirectory.yml`). Para configurar o token e as variáveis, veja o [LEIAME.md](./LEIAME.md).
+Este documento explica, etapa por etapa, o que acontece quando alguém executa o workflow **Criar tarefa** (`.github/workflows/createUCdirectory.yml`). Os arquivos que ele usa ficam todos nesta pasta, `.github/criar-tarefa/`. Para configurar o token e as variáveis, veja o [LEIAME.md](./LEIAME.md).
 
 ## Visão geral
 
@@ -27,7 +27,7 @@ flowchart TD
 
 ## Antes de executar: o formulário
 
-O workflow só roda manualmente (`workflow_dispatch`). Na aba **Actions → Criar pasta de tarefa → Run workflow**, o formulário pede:
+O workflow só roda manualmente (`workflow_dispatch`). Na aba **Actions → Criar tarefa → Run workflow**, o formulário pede:
 
 | Campo | Obrigatório | Uso |
 | --- | --- | --- |
@@ -54,18 +54,18 @@ Só rodam quando a opção do Copilot está marcada **e** o Tema foi preenchido.
 
 ## Etapa 4 — Criar a pasta e preencher o README (`gerar_tarefa.py`)
 
-O script `Configuracoes/copilot/gerar_tarefa.py` faz todo o trabalho desta etapa.
+O script `.github/criar-tarefa/gerar_tarefa.py` faz todo o trabalho desta etapa.
 
 ### 4.1 Validar o formulário
 
 - A UC precisa estar entre `UC01` e `UC16` e o número precisa ter dois dígitos (`01` a `99`).
 - Se `UCxx/Tarefa-xx` já existir, a execução para com erro, sem alterar nada.
 
-### 4.2 Criar a pasta a partir do modelo
+### 4.2 Criar a pasta com o README do modelo
 
-1. Lê `Configuracoes/ementa.json` e busca a UC escolhida (nome, carga horária, indicadores e orientações metodológicas).
-2. Lê `Configuracoes/Modelo-Tarefa/MODELO-README.md` e troca os campos `{{ UC }}`, `{{ NUMERO }}`, `{{ NOME_UC }}` e `{{ CARGA_HORARIA }}`.
-3. Copia `Configuracoes/Modelo-Tarefa/` para `UCxx/Tarefa-xx/`, com `Materiais/.gitkeep`, `Entregas/.gitkeep` e o `README.md` pré-preenchido. A pasta da UC é criada se ainda não existir.
+1. Lê `ementa.json` e busca a UC escolhida (nome, carga horária, indicadores e orientações metodológicas).
+2. Lê `MODELO-README.md` e troca os campos `{{ UC }}`, `{{ NUMERO }}`, `{{ NOME_UC }}` e `{{ CARGA_HORARIA }}`.
+3. Cria `UCxx/Tarefa-xx/` do zero, com `Materiais/.gitkeep`, `Entregas/.gitkeep` e o `README.md` pré-preenchido. Os arquivos `.gitkeep` existem só para o Git registrar as pastas vazias. A pasta da UC é criada se ainda não existir. A tarefa é montada numa pasta temporária e só aparece com o nome final quando está completa.
 
 A partir daqui a pasta já existe com o modelo. Se o Copilot não puder ser usado, é esse README que será publicado.
 
@@ -77,14 +77,14 @@ O Copilot só é chamado quando **todas** as condições abaixo são verdadeiras
 | --- | --- |
 | Opção do Copilot marcada | `opção do Copilot desmarcada no formulário` |
 | Tema preenchido | `campo Tema não preenchido` |
-| UC com indicadores em `ementa.json` | `UCxx sem indicadores em Configuracoes/ementa.json` |
+| UC com indicadores em `ementa.json` | `UCxx sem indicadores em .github/criar-tarefa/ementa.json` |
 | Secret `COPILOT_GITHUB_TOKEN` configurado | `secret COPILOT_GITHUB_TOKEN não configurado` |
 
 ### 4.4 Montar o pedido ao Copilot
 
 O pedido é um texto único que junta:
 
-1. As regras de `Configuracoes/copilot/instrucoes-copilot.md` (o que pode fazer, estrutura e conteúdo do roteiro).
+1. As regras de `instrucoes-copilot.md` (o que pode fazer, estrutura e conteúdo do roteiro).
 2. O caminho do README a editar.
 3. A UC, com **todos** os indicadores oficiais numerados e as orientações metodológicas do Plano de Curso.
 4. O tema, as instruções do professor e os links de referência.

@@ -62,25 +62,25 @@ Descrição: Este acervo reúne os enunciados, os modelos e os materiais de estu
 
 ## Organização do repositório
 
-O curso tem 16 unidades. As UCs com pasta publicada têm um link no índice. O [repositório da turma](https://github.com/helvecior/Turma-12-Senac-TI) também pode ser consultado online. Cada unidade pode receber várias tarefas. A pasta [Modelo-Tarefa](./Configuracoes/Modelo-Tarefa/) serve de modelo para todas elas.
+O curso tem 16 unidades. As UCs com pasta publicada têm um link no índice. O [repositório da turma](https://github.com/helvecior/Turma-12-Senac-TI) também pode ser consultado online. Cada unidade pode receber várias tarefas, e cada tarefa tem a mesma estrutura: um `README.md` com o roteiro e as pastas abaixo. O workflow **Criar tarefa** monta essa estrutura sozinho; o modelo do README fica em [.github/criar-tarefa/MODELO-README.md](./.github/criar-tarefa/MODELO-README.md).
 
 | Dentro de cada tarefa | O que guardar | Exemplo |
 | --- | --- | --- |
-| [Entregas](./Configuracoes/Modelo-Tarefa/Entregas/) | O que o aluno ou grupo produziu. Quando houver várias entregas, use uma subpasta por autor ou equipe. | `Entregas/Grupo-02/Relatorio.pdf` |
-| [Materiais](./Configuracoes/Modelo-Tarefa/Materiais/) | Enunciados, materiais de apoio, instruções, regras, modelos e licenças. | Manual de apoio ou `links.md` com o repositório de exemplo. |
+| `Entregas/` | O que o aluno ou grupo produziu. Quando houver várias entregas, use uma subpasta por autor ou equipe. | `Entregas/Grupo-02/Relatorio.pdf` |
+| `Materiais/` | Enunciados, materiais de apoio, instruções, regras, modelos e licenças. | Manual de apoio ou `links.md` com o repositório de exemplo. |
 
 Se a própria **entrega** estiver no GitHub, registre o link em `Entregas/`, junto com o nome do trabalho. A finalidade do arquivo determina a pasta.
 
 ## Como criar uma tarefa
 
-Use o workflow **Criar pasta de tarefa** sempre que a turma precisar de uma nova pasta. A primeira tarefa de uma UC também cria a pasta da unidade. Para executar o workflow, entre no GitHub com uma conta que tenha permissão de escrita neste repositório. Quando você informa o tema da atividade, o **GitHub Copilot CLI** já preenche o README da tarefa com o roteiro (objetivo, etapas, entrega e matriz de avaliação).
+Use o workflow **Criar tarefa** sempre que a turma precisar de uma nova pasta. A primeira tarefa de uma UC também cria a pasta da unidade. Para executar o workflow, entre no GitHub com uma conta que tenha permissão de escrita neste repositório. Quando você informa o tema da atividade, o **GitHub Copilot CLI** já preenche o README da tarefa com o roteiro (objetivo, etapas, entrega e matriz de avaliação).
 
-> Configuração do Copilot (token e variáveis): [Configuracoes/copilot/LEIAME.md](./Configuracoes/copilot/LEIAME.md) · Passo a passo do workflow: [Configuracoes/copilot/PROCESSOS-WORKFLOW.md](./Configuracoes/copilot/PROCESSOS-WORKFLOW.md)
+> Configuração do Copilot (token e variáveis): [LEIAME.md](./.github/criar-tarefa/LEIAME.md) · Passo a passo do workflow: [PROCESSOS-WORKFLOW.md](./.github/criar-tarefa/PROCESSOS-WORKFLOW.md) · Arquivos do workflow: [.github/criar-tarefa/](./.github/criar-tarefa/)
 
 ### 1. Abrir o formulário
 
 1. Abra a aba **Actions** no topo do repositório.
-2. Na barra lateral esquerda, selecione **Criar pasta de tarefa**. Você também pode [abrir o workflow diretamente](https://github.com/helvecior/Turma-12-Senac-TI/actions/workflows/createUCdirectory.yml).
+2. Na barra lateral esquerda, selecione **Criar tarefa**. Você também pode [abrir o workflow diretamente](https://github.com/helvecior/Turma-12-Senac-TI/actions/workflows/createUCdirectory.yml).
 3. Acima da lista de execuções, clique em **Run workflow** (Executar fluxo de trabalho). Esse primeiro clique abre o formulário.
 
 ### 2. Escolher a UC, o número e descrever a atividade
@@ -109,11 +109,11 @@ Confira os campos e clique no botão **Run workflow** dentro do formulário. Com
 
 | O que você vê | Como proceder |
 | --- | --- |
-| O botão **Run workflow** não aparece | Confira se abriu o workflow **Criar pasta de tarefa** na lateral de **Actions** e se sua conta tem acesso de escrita. |
+| O botão **Run workflow** não aparece | Confira se abriu o workflow **Criar tarefa** na lateral de **Actions** e se sua conta tem acesso de escrita. |
 | A execução mostra um **× vermelho** | Abra a execução, clique em **criar-tarefa** e expanda a etapa marcada em vermelho para ler a mensagem. |
 | A mensagem indica que a pasta já existe | Abra a pasta pela aba **Code** para acrescentar o material. Se pretendia cadastrar outra tarefa, execute o workflow com o número correspondente. |
 | A mensagem pede um número com dois dígitos | Abra o formulário novamente e use, por exemplo, `03`. O intervalo aceito é de `01` a `99`. |
-| O README saiu só com o modelo, sem roteiro | Abra o resumo da execução: ele mostra o motivo (tema vazio, secret `COPILOT_GITHUB_TOKEN` ausente, token inválido ou cota do Copilot esgotada). Veja [Problemas comuns](./Configuracoes/copilot/LEIAME.md#problemas-comuns). |
+| O README saiu só com o modelo, sem roteiro | Abra o resumo da execução: ele mostra o motivo (tema vazio, secret `COPILOT_GITHUB_TOKEN` ausente, token inválido ou cota do Copilot esgotada). Veja [Problemas comuns](./.github/criar-tarefa/LEIAME.md#problemas-comuns). |
 
 ## Guia de Git e GitHub
 

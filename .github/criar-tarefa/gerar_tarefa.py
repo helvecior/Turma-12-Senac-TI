@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Cria a pasta de uma tarefa a partir do modelo e pede ao GitHub Copilot CLI que preencha o README.
+"""Cria a pasta de uma tarefa e pede ao GitHub Copilot CLI que preencha o README a partir do modelo.
 
-Executado pelo workflow .github/workflows/createUCdirectory.yml. Usa apenas a biblioteca
+Executado pelo workflow "Criar tarefa" (.github/workflows/createUCdirectory.yml). Usa apenas a biblioteca
 padrão do Python 3; o Copilot CLI (comando `copilot`) é instalado pelo próprio workflow.
 Variáveis de ambiente:
 
@@ -21,19 +21,17 @@ Se o Copilot não puder ser usado, a pasta é criada mesmo assim com o modelo pr
 import json
 import os
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 from urllib.parse import urlparse
 
-RAIZ = Path(__file__).resolve().parents[2]
-CONFIG = RAIZ / "Configuracoes"
-MODELO = CONFIG / "Modelo-Tarefa"
-EMENTA = CONFIG / "ementa.json"
-PASTA_COPILOT = CONFIG / "copilot"
-INSTRUCOES_COPILOT = PASTA_COPILOT / "instrucoes-copilot.md"
+PASTA = Path(__file__).resolve().parent          # .github/criar-tarefa
+RAIZ = PASTA.parents[1]                           # raiz do repositório
+MODELO_README = PASTA / "MODELO-README.md"
+EMENTA = PASTA / "ementa.json"
+INSTRUCOES_COPILOT = PASTA / "instrucoes-copilot.md"
 
 MAX_REFERENCIAS = 3
 ARQUIVOS_DA_TAREFA = {"README.md", "Materiais/.gitkeep", "Entregas/.gitkeep"}
@@ -88,15 +86,18 @@ def pre_preencher(modelo, codigo, numero, uc):
 
 
 def criar_pasta(destino, readme):
+    """Cria UCxx/Tarefa-xx com Materiais/, Entregas/ (com .gitkeep) e o README.
+
+    Monta tudo numa pasta temporária e só depois a renomeia, para nunca deixar uma tarefa pela metade.
+    """
     destino.parent.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=destino.parent) as temporaria:
-        copia = Path(shutil.copytree(MODELO, Path(temporaria) / "tarefa"))
-        (copia / "MODELO-README.md").unlink()
+        nova = Path(temporaria) / "tarefa"
         for nome in ("Materiais", "Entregas"):
-            (copia / nome).mkdir(exist_ok=True)
-            (copia / nome / ".gitkeep").touch()
-        (copia / "README.md").write_text(readme, encoding="utf-8")
-        copia.rename(destino)
+            (nova / nome).mkdir(parents=True)
+            (nova / nome / ".gitkeep").touch()
+        (nova / "README.md").write_text(readme, encoding="utf-8")
+        nova.rename(destino)
 
 
 # ---------------------------------------------------------------- pedido ao Copilot
@@ -300,7 +301,7 @@ def main():
     usar_copilot = os.environ.get("USAR_COPILOT", "true").strip().lower() != "false"
 
     uc = carregar_uc(codigo)
-    modelo_pre = pre_preencher((MODELO / "MODELO-README.md").read_text(encoding="utf-8").replace("\r\n", "\n"),
+    modelo_pre = pre_preencher(MODELO_README.read_text(encoding="utf-8").replace("\r\n", "\n"),
                                codigo, numero, uc)
     criar_pasta(destino, modelo_pre)
     origem, pendencias, motivo = None, [], ""
@@ -310,9 +311,9 @@ def main():
     elif not tema:
         motivo = "campo Tema não preenchido"
     elif not uc or not uc.get("indicadores"):
-        motivo = f"{codigo} sem indicadores em Configuracoes/ementa.json"
+        motivo = f"{codigo} sem indicadores em .github/criar-tarefa/ementa.json"
     elif not os.environ.get("COPILOT_GITHUB_TOKEN"):
-        motivo = "secret COPILOT_GITHUB_TOKEN não configurado (veja Configuracoes/copilot/LEIAME.md)"
+        motivo = "secret COPILOT_GITHUB_TOKEN não configurado (veja .github/criar-tarefa/LEIAME.md)"
     else:
         urls = urls_referencias(os.environ.get("REFERENCIAS", ""))
         texto, origem, pendencias = preencher_com_copilot(destino, modelo_pre, codigo, uc, tema, instrucoes, urls)

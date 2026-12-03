@@ -1,6 +1,6 @@
 # Preenchimento do README das tarefas com o GitHub Copilot CLI
 
-O workflow **Criar pasta de tarefa** (`.github/workflows/createUCdirectory.yml`) cria `UCxx/Tarefa-xx/` com `Materiais/`, `Entregas/` e um `README.md` baseado em `Configuracoes/Modelo-Tarefa/MODELO-README.md`. Quando o campo **Tema** é preenchido, o workflow instala o **GitHub Copilot CLI** no runner e pede a ele que edite o README da nova tarefa, preenchendo o modelo com a atividade descrita.
+O workflow **Criar tarefa** (`.github/workflows/createUCdirectory.yml`) cria `UCxx/Tarefa-xx/` com `Materiais/`, `Entregas/` e um `README.md` baseado em [`MODELO-README.md`](./MODELO-README.md). Todos os arquivos que ele usa ficam nesta pasta, `.github/criar-tarefa/`. Quando o campo **Tema** é preenchido, o workflow instala o **GitHub Copilot CLI** no runner e pede a ele que edite o README da nova tarefa, preenchendo o modelo com a atividade descrita.
 
 Esta versão substitui a anterior, que chamava APIs de IA (GitHub Models, Gemini, OpenAI) com chaves próprias. Agora não há chave de API de nenhum serviço: o Copilot usa a **assinatura do Copilot da sua conta do GitHub**.
 
@@ -44,7 +44,7 @@ Os nomes de modelo aceitos mudam com o tempo e dependem do seu plano. Para consu
 
 ## Como usar
 
-**Actions → Criar pasta de tarefa → Run workflow** e preencha:
+**Actions → Criar tarefa → Run workflow** e preencha:
 
 | Campo | Exemplo |
 | --- | --- |
@@ -62,7 +62,7 @@ Sem Tema, ou com a opção do Copilot desmarcada, a pasta é criada só com o mo
 
 | Parte do README | Origem |
 | --- | --- |
-| Título `TAREFA xx - UCxx`, nome e carga horária da UC | Script, a partir de `Configuracoes/ementa.json` |
+| Título `TAREFA xx - UCxx`, nome e carga horária da UC | Script, a partir de `ementa.json` |
 | Texto dos indicadores | Copilot escolhe **quais**; o script substitui pelo **texto oficial** da ementa |
 | Título, objetivo, etapas, entrega e matriz | Copilot, a partir do tema, das instruções, das referências e das orientações metodológicas da UC |
 
@@ -84,18 +84,23 @@ Se o Copilot criar qualquer outro arquivo na pasta da tarefa, o script o apaga a
 
 ## Copilot CLI × aba Agents
 
-A aba **Agents** do repositório (sessões do *Copilot coding agent*) é outro recurso: lá você descreve uma tarefa e o Copilot trabalha numa branch própria e abre um pull request para revisão. O workflow desta pasta não usa essa aba: ele roda o **Copilot CLI** dentro da execução do GitHub Actions, a partir do formulário **Run workflow**, e publica a tarefa direto na branch escolhida. Os dois usam a mesma assinatura do Copilot. Se preferir revisar cada README num pull request, a aba Agents pode ser usada manualmente com um pedido como "preencha o README de UC05/Tarefa-03 seguindo Configuracoes/copilot/instrucoes-copilot.md".
+A aba **Agents** do repositório (sessões do *Copilot coding agent*) é outro recurso: lá você descreve uma tarefa e o Copilot trabalha numa branch própria e abre um pull request para revisão. O workflow desta pasta não usa essa aba: ele roda o **Copilot CLI** dentro da execução do GitHub Actions, a partir do formulário **Run workflow**, e publica a tarefa direto na branch escolhida. Os dois usam a mesma assinatura do Copilot. Se preferir revisar cada README num pull request, a aba Agents pode ser usada manualmente com um pedido como "preencha o README de UC05/Tarefa-03 seguindo .github/criar-tarefa/instrucoes-copilot.md".
 
 ## Arquivos
+
+Fora o arquivo do workflow, que o GitHub exige em `.github/workflows/`, tudo fica em `.github/criar-tarefa/`:
 
 | Arquivo | Para que serve | Quando editar |
 | --- | --- | --- |
 | `.github/workflows/createUCdirectory.yml` | Formulário, instalação do Copilot CLI, execução do script e publicação | Para mudar campos do formulário ou etapas |
-| `Configuracoes/Modelo-Tarefa/MODELO-README.md` | Estrutura do README | Para mudar seções ou textos fixos. O script lê os títulos daqui, não é preciso mexer no Python. |
-| `Configuracoes/ementa.json` | Nome, horas, indicadores e orientações das 16 UCs, extraídos do Plano de Curso | Quando o Plano de Curso mudar |
-| `Configuracoes/copilot/instrucoes-copilot.md` | Regras de operação e de redação dadas ao Copilot | Para ajustar estilo, nível de detalhe ou regras pedagógicas |
-| `Configuracoes/copilot/gerar_tarefa.py` | Cria a pasta, monta o pedido, chama o Copilot CLI e confere o resultado (só biblioteca padrão do Python) | Raramente |
-| `Configuracoes/copilot/PROCESSOS-WORKFLOW.md` | Explicação do passo a passo do workflow | Quando o workflow mudar |
+| `MODELO-README.md` | Estrutura do README de cada tarefa | Para mudar seções ou textos fixos. O script lê os títulos daqui, não é preciso mexer no Python. |
+| `ementa.json` | Nome, horas, indicadores e orientações das 16 UCs, extraídos do Plano de Curso (`Materiais/Arquivos do Curso/`) | Quando o Plano de Curso mudar |
+| `instrucoes-copilot.md` | Regras de operação e de redação dadas ao Copilot | Para ajustar estilo, nível de detalhe ou regras pedagógicas |
+| `gerar_tarefa.py` | Cria a pasta, monta o pedido, chama o Copilot CLI e confere o resultado (só biblioteca padrão do Python) | Raramente |
+| `LEIAME.md` | Este guia de configuração | Quando a configuração mudar |
+| `PROCESSOS-WORKFLOW.md` | Explicação do passo a passo do workflow | Quando o workflow mudar |
+
+As pastas `Materiais/` e `Entregas/` de cada tarefa são criadas pelo script; não há uma pasta-modelo para copiar.
 
 ## Limites conhecidos
 

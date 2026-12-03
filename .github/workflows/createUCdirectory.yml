@@ -1,7 +1,9 @@
-name: Criar pasta de tarefa
+name: Criar tarefa
 
-# Passo a passo do que este workflow faz: Configuracoes/copilot/PROCESSOS-WORKFLOW.md
-# Configuração (token do Copilot e variáveis):  Configuracoes/copilot/LEIAME.md
+# Cria UCxx/Tarefa-xx e, com o Tema preenchido, pede ao GitHub Copilot CLI que escreva o README.
+# Arquivos usados pelo workflow (modelo, ementa, script e instruções): .github/criar-tarefa/
+# Passo a passo do que este workflow faz: .github/criar-tarefa/PROCESSOS-WORKFLOW.md
+# Configuração (token do Copilot e variáveis): .github/criar-tarefa/LEIAME.md
 
 on:
   workflow_dispatch:
@@ -94,7 +96,7 @@ jobs:
           # Variáveis opcionais (Settings > Secrets and variables > Actions > Variables).
           COPILOT_MODELOS: ${{ vars.COPILOT_MODELOS }}
           COPILOT_TENTATIVAS: ${{ vars.COPILOT_TENTATIVAS }}
-        run: python3 Configuracoes/copilot/gerar_tarefa.py
+        run: python3 .github/criar-tarefa/gerar_tarefa.py
 
       - name: Publicar a tarefa
         shell: bash
