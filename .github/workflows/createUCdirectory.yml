@@ -37,7 +37,7 @@ on:
         type: string
         required: false
       Referencias:
-        description: "Links de apoio separados por espaço (opcional, até 3)"
+        description: "Links de fontes/documentos de apoio separados por espaço (opcional, até 3)"
         type: string
         required: false
       Usar_IA:
