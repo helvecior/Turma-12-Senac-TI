@@ -101,7 +101,7 @@ copilot -p "<pedido>" \
   --allow-tool="write(<caminho>/UCxx/Tarefa-xx/README.md)" \
   --deny-tool=shell --deny-tool=memory \
   --secret-env-vars=COPILOT_GITHUB_TOKEN \
-  --available-tools view create edit str_replace apply_patch web_fetch \
+  --available-tools view create edit apply_patch web_fetch \
   --allow-url=<domínio de cada referência> \
   --model <modelo>          # só se COPILOT_MODELOS estiver definida
 ```

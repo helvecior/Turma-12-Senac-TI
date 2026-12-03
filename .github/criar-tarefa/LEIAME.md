@@ -38,7 +38,7 @@ Em **Settings → Secrets and variables → Actions → Variables** (nenhuma é 
 | --- | --- | --- |
 | `COPILOT_MODELOS` | Modelo(s) do Copilot, separados por vírgula, tentados em ordem quando o anterior falha. Vazio: modelo padrão do Copilot CLI. | `claude-sonnet-4.5,gpt-5` |
 | `COPILOT_TENTATIVAS` | Quantos pedidos de correção o workflow pode fazer por modelo se o README sair com pendências. | `2` |
-| `COPILOT_FERRAMENTAS` | Ferramentas que o Copilot enxerga, separadas por vírgula. Vazio: só as de ler e escrever arquivos e abrir links (`view,create,edit,str_replace,apply_patch,web_fetch`). Use `*` para liberar todas, se uma versão nova da CLI renomear alguma delas. | `*` |
+| `COPILOT_FERRAMENTAS` | Ferramentas que o Copilot enxerga, separadas por vírgula. Vazio: só as de ler e escrever arquivos e abrir links (`view,create,edit,apply_patch,web_fetch`). Use `*` para liberar todas, se uma versão nova da CLI renomear alguma delas. | `*` |
 | `COPILOT_CLI_VERSAO` | Versão do pacote `@github/copilot` instalado no runner. Vazio: a mais recente. Fixe uma versão se uma atualização da CLI quebrar algo. | `1.0.120` |
 
 Os nomes de modelo aceitos mudam com o tempo e dependem do seu plano. Para consultá-los, rode `copilot` no seu computador e use o comando `/model`.

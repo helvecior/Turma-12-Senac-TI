@@ -38,7 +38,7 @@ Se a própria **entrega** estiver no GitHub, registre o link em `Entregas/`, jun
 | [UC02](./UC02/) | Planejar e executar a instalação de hardware e software para computadores |
 | [UC03](./UC03/) | Planejar e executar a manutenção de computadores |
 | [UC04](./UC04/) | Projeto Integrador Assistente de Suporte em Manutenção de Computadores |
-| [UC05](./UC05/) | Planejar e executar a instalação de redes locais de computadores |
+| UC05 | Planejar e executar a instalação de redes locais de computadores |
 | UC06 | Planejar e executar a manutenção de redes locais de computadores |
 | UC07 | Planejar e executar a instalação, a configuração e o monitoramento de sistemas operacionais de redes locais (servidores) |
 | UC08 | Projeto Integrador Assistente de Operação de Redes de Computadores |

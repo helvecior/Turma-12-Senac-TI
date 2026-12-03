@@ -96,3 +96,17 @@ Antes de fazer o ajuste, qual a economia estimada de apenas o primeiro ajuste ?
 Quero que você faça a mudança sim
 
 > **Resultado:** o script passa `--available-tools view create edit str_replace apply_patch web_fetch` ao Copilot CLI (nomes conferidos no código da versão 1.0.120). A lista pode ser trocada pela variável `COPILOT_FERRAMENTAS`; o valor `*` desliga a restrição. LEIAME e PROCESSOS-WORKFLOW atualizados.
+
+## 11. Por que desta vez o Copilot editou em vez de apagar e recriar?
+
+[log da execução: "Disabled tools: ..." com 17 ferramentas, aviso "Unknown tool name in the tool allowlist: str_replace", edição do README com +29 −32, AI Credits 0.44, Tokens ↑ 35.5k (22.8k cached, 12.7k written) • ↓ 5.3k (3.0k reasoning)]
+
+Dessa vez o cli não apagou e criou o arquivo, porquê ?
+
+> **Resposta:** quem escolhe entre reescrever o arquivo ou editar só os trechos é o modelo, a cada execução; nas duas vezes ele usou a mesma ferramenta (`apply_patch`), em formatos diferentes, e para este modelo de README os dois custam parecido. Resultado medido do ajuste anterior: entrada de 89,0 mil para 35,5 mil tokens (−60%) e créditos de 0,51 para 0,44 (−14%); parte do ganho foi consumida por uma saída maior (mais raciocínio), que varia entre execuções. O nome `str_replace` não existe nesta versão da CLI e foi ignorado.
+
+## 12. Limpeza depois dos testes
+
+pode tirar o str_replace da lista, tire também a UC 05 e 06, renomeie a uc13 para UC do teste. atualize o arquivos de prompts dessa conversa
+
+> **Resultado:** `str_replace` saiu da lista de ferramentas (script, LEIAME e PROCESSOS-WORKFLOW). As pastas `UC05/` e `UC06/` (tarefas de teste com o modelo vazio e o índice da UC05) foram apagadas, e a UC05 deixou de ter link no README principal. A pasta `UC13/`, com as duas tarefas geradas nos testes do Copilot, foi renomeada para `UC-Teste/`.

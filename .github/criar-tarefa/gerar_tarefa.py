@@ -41,8 +41,8 @@ ARQUIVOS_DA_TAREFA = {"README.md", "Materiais/.gitkeep", "Entregas/.gitkeep"}
 # Únicas ferramentas que o Copilot precisa para ler, escrever o README e abrir as referências.
 # Esconder as demais (terminal, busca, subagentes, tarefas, memória...) reduz o texto reenviado ao
 # modelo a cada chamada e, com isso, o consumo de créditos. Nomes conferidos no Copilot CLI 1.0.120:
-# o nome da ferramenta de edição muda conforme o modelo (edit/str_replace; apply_patch nos modelos GPT).
-FERRAMENTAS = ["view", "create", "edit", "str_replace", "apply_patch", "web_fetch"]
+# "edit" edita trechos; "apply_patch" edita ou reescreve o arquivo inteiro (formato usado por vários modelos).
+FERRAMENTAS = ["view", "create", "edit", "apply_patch", "web_fetch"]
 
 
 # ---------------------------------------------------------------- mensagens no log
