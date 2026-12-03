@@ -6,7 +6,7 @@
 
 * #### **Unidade Curricular:**
 
-  * {{ UC }} – [Nome Completo da Unidade Curricular] ([Carga Horária]h)
+  * {{ UC }} – {{ NOME_UC }} ({{ CARGA_HORARIA }}h)
 
 * #### **Indicadores Mobilizados:**
 
