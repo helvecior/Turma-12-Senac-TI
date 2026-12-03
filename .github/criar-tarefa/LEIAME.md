@@ -15,14 +15,14 @@ Esta versão substitui a anterior, que chamava APIs de IA (GitHub Models, Gemini
 
 ### 2. Criar o token de acesso ao Copilot
 
-O workflow aceita dois tokens, de contas diferentes, e quem executa escolhe no formulário qual usar:
+O workflow aceita tokens de várias pessoas, e quem executa escolhe no formulário de quem é o token usado. Cada pessoa tem um nome na lista do formulário e um secret com o token dela:
 
-| Conta no formulário | Secret | Obrigatório |
+| Nome no formulário | Secret com o token | Quem é |
 | --- | --- | --- |
-| `principal` (padrão) | `COPILOT_GITHUB_TOKEN` | Não, mas sem ele o Copilot só funciona com o token do professor |
-| `professor` | `COPILOT_GITHUB_TOKEN_PROFESSOR` | Não |
+| `Helvecio` (padrão) | `COPILOT_TOKEN_HELVECIO` | Dono do repositório |
+| `Antonio` | `COPILOT_TOKEN_ANTONIO` | Professor |
 
-Cada dono de token cria o seu, com os passos abaixo, na própria conta.
+Para acrescentar mais pessoas, veja [Acrescentar outra pessoa](#5-acrescentar-outra-pessoa). Cada dono de token cria o seu, com os passos abaixo, na própria conta.
 
 O `GITHUB_TOKEN` automático do GitHub Actions **não** dá acesso ao Copilot. É preciso um token pessoal *fine-grained* da conta que tem o Copilot. Tokens clássicos (`ghp_...`) não são aceitos pelo Copilot CLI.
 
@@ -35,13 +35,13 @@ O `GITHUB_TOKEN` automático do GitHub Actions **não** dá acesso ao Copilot. �
 ### 3. Guardar o token no repositório
 
 1. No repositório da turma, abra **Settings → Secrets and variables → Actions → Secrets**.
-2. Clique em **New repository secret**, use o nome **`COPILOT_GITHUB_TOKEN`** (token principal) ou **`COPILOT_GITHUB_TOKEN_PROFESSOR`** (token do professor) e cole o valor.
+2. Clique em **New repository secret**, use o nome **`COPILOT_TOKEN_`** seguido do nome da pessoa em maiúsculas (ex.: **`COPILOT_TOKEN_HELVECIO`**, **`COPILOT_TOKEN_ANTONIO`**) e cole o valor do token dela.
 
-Num repositório pessoal, só o dono do repositório consegue criar secrets. Se o professor não for o dono, ele gera o token na conta dele e o entrega ao dono para cadastrar. Depois de salvo, o valor de um secret não pode mais ser visto por ninguém, nem pelo dono: só substituído ou apagado.
+Num repositório pessoal, só o dono do repositório consegue criar secrets. Quem não é o dono gera o token na própria conta e o entrega ao dono para cadastrar. Depois de salvo, o valor de um secret não pode mais ser visto por ninguém, nem pelo dono: só substituído ou apagado.
 
-Se o secret da conta escolhida não existir, o workflow continua funcionando: a pasta é criada só com o modelo e o resumo da execução avisa qual secret está faltando.
+Se o secret da pessoa escolhida não existir, o workflow continua funcionando: a pasta é criada só com o modelo e o resumo da execução avisa qual secret está faltando.
 
-> **Atenção:** qualquer pessoa com permissão de escrita no repositório consegue executar o workflow e escolher qualquer um dos dois tokens. Os créditos gastos saem da conta dona do token escolhido.
+> **Atenção:** qualquer pessoa com permissão de escrita no repositório consegue executar o workflow e escolher o token de qualquer pessoa da lista. Os créditos gastos saem da conta dona do token escolhido.
 
 ### 4. Variáveis opcionais
 
@@ -55,6 +55,30 @@ Em **Settings → Secrets and variables → Actions → Variables** (nenhuma é 
 | `COPILOT_CLI_VERSAO` | Versão do pacote `@github/copilot` instalado no runner. Vazio: a mais recente. Fixe uma versão se uma atualização da CLI quebrar algo. | `1.0.120` |
 
 Os nomes de modelo aceitos mudam com o tempo e dependem do seu plano. Para consultá-los, rode `copilot` no seu computador e use o comando `/model`.
+
+### 5. Acrescentar outra pessoa
+
+São duas mudanças, e nenhuma delas mexe no script:
+
+1. **O nome, no formulário.** Em `.github/workflows/createUCdirectory.yml`, no campo `Conta_Copilot`, acrescente o nome na lista `options`. Use só letras sem acento, números e `_`, sem espaços (ex.: `Maria`, `Maria_Silva`). Para mudar quem vem marcado por padrão, troque o `default`.
+
+   ```yaml
+         Conta_Copilot:
+           ...
+           default: Helvecio
+           options:
+             - Helvecio
+             - Antonio
+             - Maria
+   ```
+
+2. **O token, num secret.** Crie o secret `COPILOT_TOKEN_` + o nome em maiúsculas (no exemplo, `COPILOT_TOKEN_MARIA`) com o token da pessoa, como na seção [Guardar o token](#3-guardar-o-token-no-repositório).
+
+O valor do token **nunca** vai no arquivo do workflow: o arquivo é público e só guarda o nome da pessoa. O workflow encontra o secret pelo nome escolhido no formulário (`secrets[format('COPILOT_TOKEN_{0}', inputs.Conta_Copilot)]`).
+
+Para tirar uma pessoa, apague o nome da lista e o secret dela.
+
+> O formulário do botão **Run workflow** é montado a partir do arquivo do workflow que está na `main`. Um nome acrescentado em outra branch só aparece na lista depois que a mudança chegar à `main`.
 
 ## Como usar
 
@@ -77,7 +101,7 @@ Use o workflow **Criar tarefa** sempre que a turma precisar de uma nova tarefa. 
 | **O que os alunos devem fazer** | Opcional. Ambiente, ferramentas, etapas, regras e forma de entrega. | `Três PCs por bancada, switch não gerenciável, cabos T568B feitos pelos alunos, IPs 192.168.10.x, validar com ping. Entrega por Pull Request com prints.` |
 | **Links de fontes/documentos de apoio** | Opcional. Até 3 links separados por espaço. São os únicos endereços que o Copilot pode abrir. | `https://link-1 https://link-2` |
 | **Preencher o README com o GitHub Copilot CLI** | Deixe marcado para o Copilot escrever o roteiro. Desmarque para criar só o modelo. | marcado |
-| **Token de qual conta do Copilot usar** | `principal` usa o secret `COPILOT_GITHUB_TOKEN`; `professor` usa o `COPILOT_GITHUB_TOKEN_PROFESSOR`. Os créditos saem da cota dessa conta. | `principal` |
+| **De quem é o token do Copilot a usar** | Nome da pessoa dona do token. O workflow usa o secret `COPILOT_TOKEN_<NOME>` dela, e os créditos saem da cota dessa pessoa. | `Helvecio` |
 
 Quanto mais concretas as instruções (ambiente, ferramentas, versões, caminhos de rede, forma de entrega), melhor o roteiro. O Copilot foi orientado a **não inventar** IPs, caminhos, arquivos ou links que você não informou.
 
@@ -156,7 +180,8 @@ As pastas `Materiais/` e `Entregas/` de cada tarefa são criadas pelo script; n�
 | `A pasta UCxx/Tarefa-xx já existe` | Número já usado nessa UC | Abra a pasta pela aba **Code** para acrescentar o material, ou execute de novo com outro número. |
 | `Informe um número de 01 a 99, usando dois dígitos` | Número com um dígito ou fora do intervalo | Abra o formulário de novo e use, por exemplo, `03`. |
 | README saiu só com o modelo, sem roteiro | Ver o motivo no resumo da execução | Confira as linhas abaixo. |
-| `token ... escolhido, mas o secret ... não está configurado` | O secret da conta escolhida no formulário está ausente ou com outro nome | Siga a seção [Guardar o token](#3-guardar-o-token-no-repositório) ou execute de novo escolhendo a outra conta. |
+| `token de ... escolhido, mas o secret ... não está configurado` | O secret da pessoa escolhida no formulário está ausente ou com outro nome | Crie o secret com o nome exato indicado na mensagem ([Guardar o token](#3-guardar-o-token-no-repositório)) ou execute de novo escolhendo outra pessoa. |
+| `Nome inválido na lista de tokens do Copilot` | Nome com acento ou espaço na lista `options` do workflow | Corrija o nome (ex.: `Antonio`, `Maria_Silva`). |
 | `Authentication token found but could not be validated` ou `o Copilot CLI terminou com código 1` | Token expirado, clássico, sem a permissão **Copilot Requests** ou conta sem Copilot | Gere um novo token *fine-grained* com a permissão correta. |
 | Erro citando o modelo | Nome de modelo inexistente ou fora do seu plano em `COPILOT_MODELOS` | Apague a variável para usar o modelo padrão ou corrija o nome. |
 | `o Copilot não alterou o README` | O modelo respondeu sem editar o arquivo, ou uma versão nova da CLI renomeou a ferramenta de edição | Execute de novo. Se persistir, crie a variável `COPILOT_FERRAMENTAS` com o valor `*` ou troque o modelo em `COPILOT_MODELOS`. |

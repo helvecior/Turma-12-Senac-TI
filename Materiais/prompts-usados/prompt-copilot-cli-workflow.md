@@ -118,3 +118,15 @@ Antes disso, gostaria que você colocasse nas descrições dos commits que você
 Também gostaria de acrescentar a opção de meu professor acrescentar o token do copilot dele, se desse para escolher qual o token de quem seria usada para realizar o workflow seria bom , acrescente essa opção.
 
 > **Resultado:** todos os commits feitos pelo Claude nesta branch ganharam a linha `Solicitado-por: Helvecio Resende Chaves (GitHub: helvecior)` na descrição. Para isso o histórico da branch foi reescrito e enviado com push forçado, e os identificadores (SHA) dos commits mudaram. O formulário ganhou o campo **Token de qual conta do Copilot usar** (`principal` ou `professor`), ligado aos secrets `COPILOT_GITHUB_TOKEN` e `COPILOT_GITHUB_TOKEN_PROFESSOR`. O Copilot recebe só o token escolhido, e a conta usada aparece no log, no resumo e na mensagem do commit. LEIAME e PROCESSOS-WORKFLOW atualizados.
+
+## 14. Mais tokens, com o nome de cada dono
+
+é possível adicionar outros token que possam ser escolhidos ? isso vai dentro da parte dos inputs ?
+
+Como faz para adicionar mais tickets e colocar os nomes dos respectivos donos.
+
+Coloque o meu nome no do principal e antonio no do professor.
+
+Gostaria que fosse possivel adicionar outros tokens...
+
+> **Resultado:** o campo do formulário passou a listar o nome do dono de cada token (`Helvecio`, padrão, e `Antonio`). Cada nome usa o secret `COPILOT_TOKEN_<NOME>` (`COPILOT_TOKEN_HELVECIO`, `COPILOT_TOKEN_ANTONIO`), encontrado pelo workflow a partir do nome escolhido. Para acrescentar alguém: o nome entra na lista `options` do input `Conta_Copilot` e o token entra num secret novo; o valor do token nunca vai no arquivo do workflow. O script não precisa mais ser alterado para isso e só recebe o token da pessoa escolhida. Os secrets antigos `COPILOT_GITHUB_TOKEN` e `COPILOT_GITHUB_TOKEN_PROFESSOR` deixaram de ser usados. LEIAME (nova seção "Acrescentar outra pessoa") e PROCESSOS-WORKFLOW atualizados.

@@ -9,9 +9,9 @@ Variáveis de ambiente:
   TEMA, INSTRUCOES           descrição da tarefa; sem TEMA o README sai só com o modelo
   REFERENCIAS                links de apoio separados por espaço (opcional, até 3)
   USAR_COPILOT               "true" ou "false" (padrão: true)
-  COPILOT_CONTA              de quem é o token do Copilot usado: "principal" (padrão) ou "professor"
-  COPILOT_GITHUB_TOKEN       token principal: PAT fine-grained com a permissão "Copilot Requests"
-  COPILOT_GITHUB_TOKEN_PROFESSOR   token do professor, com a mesma permissão (opcional)
+  COPILOT_CONTA              nome da pessoa dona do token escolhida no formulário (ex.: Helvecio)
+  COPILOT_GITHUB_TOKEN       token dessa pessoa (PAT fine-grained com a permissão "Copilot Requests"),
+                             que o workflow lê do secret COPILOT_TOKEN_<NOME>
   COPILOT_MODELOS            modelos a tentar, separados por vírgula (vazio: modelo padrão do Copilot CLI)
   COPILOT_TENTATIVAS         quantas vezes pedir correções ao Copilot por modelo (padrão: 2)
   COPILOT_TIMEOUT            tempo máximo de cada execução do Copilot, em segundos (padrão: 600)
@@ -40,9 +40,9 @@ INSTRUCOES_COPILOT = PASTA / "instrucoes-copilot.md"
 MAX_REFERENCIAS = 3
 ARQUIVOS_DA_TAREFA = {"README.md", "Materiais/.gitkeep", "Entregas/.gitkeep"}
 
-# Conta do Copilot escolhida no formulário -> secret com o token dessa conta.
-# A cota de créditos consumida é sempre a da conta dona do token.
-CONTAS = {"principal": "COPILOT_GITHUB_TOKEN", "professor": "COPILOT_GITHUB_TOKEN_PROFESSOR"}
+# Cada pessoa que oferece o token do Copilot tem um secret COPILOT_TOKEN_<NOME>. A lista de nomes fica só
+# no formulário do workflow; o script não precisa ser alterado para acrescentar alguém.
+PREFIXO_SECRET = "COPILOT_TOKEN_"
 
 # Únicas ferramentas que o Copilot precisa para ler, escrever o README e abrir as referências.
 # Esconder as demais (terminal, busca, subagentes, tarefas, memória...) reduz o texto reenviado ao
@@ -158,9 +158,9 @@ def executar_copilot(pedido, readme, urls, modelo, token):
         comando += [f"--allow-url={h}" for h in hosts]
     if modelo:
         comando += ["--model", modelo]
-    # O Copilot recebe só o token da conta escolhida, sempre como COPILOT_GITHUB_TOKEN. Os demais tokens
-    # (o GITHUB_TOKEN do workflow, que não serve para o Copilot, e o da outra conta) ficam de fora.
-    ambiente = {k: v for k, v in os.environ.items() if k not in ("GITHUB_TOKEN", "GH_TOKEN", *CONTAS.values())}
+    # O Copilot recebe só o token da pessoa escolhida, como COPILOT_GITHUB_TOKEN. O GITHUB_TOKEN do
+    # workflow, que não serve para o Copilot, fica de fora para não ser usado por engano.
+    ambiente = {k: v for k, v in os.environ.items() if k not in ("GITHUB_TOKEN", "GH_TOKEN")}
     ambiente["COPILOT_GITHUB_TOKEN"] = token
     try:
         return subprocess.run(comando, cwd=RAIZ, env=ambiente, stdin=subprocess.DEVNULL,
@@ -265,7 +265,7 @@ def preencher_com_copilot(destino, modelo_pre, codigo, uc, tema, instrucoes, url
     melhor = None  # (qtd_problemas, texto, origem, problemas)
 
     for modelo in modelos:
-        origem = f"Copilot CLI · {modelo or 'modelo padrão'} · token {conta}"
+        origem = f"Copilot CLI · {modelo or 'modelo padrão'} · token de {conta}"
         readme.write_text(modelo_pre, encoding="utf-8")
         problemas = []
         for tentativa in range(1, tentativas + 1):
@@ -319,11 +319,12 @@ def main():
     tema = " ".join(os.environ.get("TEMA", "").split())
     instrucoes = os.environ.get("INSTRUCOES", "").strip()
     usar_copilot = os.environ.get("USAR_COPILOT", "true").strip().lower() != "false"
-    conta = (os.environ.get("COPILOT_CONTA") or "principal").strip().lower()
-    if conta not in CONTAS:
-        sys.exit(f"Conta do Copilot desconhecida: {conta}. Use: " + ", ".join(CONTAS))
-    secret = CONTAS[conta]
-    token = os.environ.get(secret, "").strip()
+    conta = (os.environ.get("COPILOT_CONTA") or "").strip()
+    if conta and not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", conta):
+        sys.exit(f"Nome inválido na lista de tokens do Copilot: '{conta}'. Use só letras sem acento, "
+                 "números e _, sem espaços (ex.: Maria_Silva).")
+    secret = PREFIXO_SECRET + (conta.upper() or "<NOME>")
+    token = os.environ.get("COPILOT_GITHUB_TOKEN", "").strip()
 
     uc = carregar_uc(codigo)
     modelo_pre = pre_preencher(MODELO_README.read_text(encoding="utf-8").replace("\r\n", "\n"),
@@ -338,7 +339,7 @@ def main():
     elif not uc or not uc.get("indicadores"):
         motivo = f"{codigo} sem indicadores em .github/criar-tarefa/ementa.json"
     elif not token:
-        motivo = (f"token {conta} escolhido, mas o secret {secret} não está configurado "
+        motivo = (f"token de {conta or '(ninguém)'} escolhido, mas o secret {secret} não está configurado "
                   "(veja .github/criar-tarefa/LEIAME.md)")
     else:
         urls = urls_referencias(os.environ.get("REFERENCIAS", ""))

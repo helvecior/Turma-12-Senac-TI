@@ -38,7 +38,7 @@ O workflow só roda manualmente (`workflow_dispatch`). Na aba **Actions → Cria
 | Instruções | não | Ambiente, ferramentas, etapas, regras e forma de entrega. |
 | Referências | não | Até 3 links. São os únicos endereços que o Copilot pode abrir. |
 | Preencher o README com o GitHub Copilot CLI | não (marcado) | Desmarque para criar só o modelo. |
-| Token de qual conta do Copilot usar | não (`principal`) | `principal` ou `professor`. Define de qual conta saem os créditos gastos. |
+| De quem é o token do Copilot a usar | não (`Helvecio`) | Nome da pessoa dona do token (ex.: `Helvecio`, `Antonio`). Define de qual conta saem os créditos gastos. |
 
 Execuções na mesma branch entram numa fila (`concurrency`), para que duas tarefas criadas ao mesmo tempo não disputem o push.
 
@@ -79,7 +79,7 @@ O Copilot só é chamado quando **todas** as condições abaixo são verdadeiras
 | Opção do Copilot marcada | `opção do Copilot desmarcada no formulário` |
 | Tema preenchido | `campo Tema não preenchido` |
 | UC com indicadores em `ementa.json` | `UCxx sem indicadores em .github/criar-tarefa/ementa.json` |
-| Secret da conta escolhida configurado (`COPILOT_GITHUB_TOKEN` para `principal`, `COPILOT_GITHUB_TOKEN_PROFESSOR` para `professor`) | `token ... escolhido, mas o secret ... não está configurado` |
+| Secret `COPILOT_TOKEN_<NOME>` da pessoa escolhida configurado (ex.: `COPILOT_TOKEN_ANTONIO`) | `token de ... escolhido, mas o secret ... não está configurado` |
 
 ### 4.4 Montar o pedido ao Copilot
 
@@ -108,7 +108,7 @@ copilot -p "<pedido>" \
 ```
 
 - `-p` executa o pedido em modo não interativo e encerra ao terminar.
-- O Copilot se autentica com o token da conta escolhida no formulário, que o script entrega a ele como `COPILOT_GITHUB_TOKEN`. O token da outra conta e o `GITHUB_TOKEN` do workflow são retirados do ambiente do Copilot para não serem usados por engano. O nome da conta aparece no log, no resumo e na mensagem do commit (ex.: `· token professor`).
+- O Copilot se autentica com o token da pessoa escolhida no formulário. O workflow lê só o secret dessa pessoa (`COPILOT_TOKEN_<NOME>`) e o entrega como `COPILOT_GITHUB_TOKEN`; os tokens das outras pessoas nem chegam à execução. O `GITHUB_TOKEN` do workflow é retirado do ambiente do Copilot para não ser usado por engano. O nome da pessoa aparece no log, no resumo e na mensagem do commit (ex.: `· token de Antonio`).
 - Ele lê o README, escreve o roteiro **no próprio arquivo** e não pode rodar comandos, gravar outros arquivos nem usar a API do GitHub.
 - `--available-tools` deixa o modelo enxergar só as ferramentas de ler, criar/editar arquivo e abrir link. Como a descrição das ferramentas é reenviada a cada chamada ao modelo, esconder as que não são usadas reduz o consumo de créditos. A lista pode ser trocada pela variável `COPILOT_FERRAMENTAS`.
 - A saída do Copilot (incluindo o consumo de requisições) aparece no log, dentro de um grupo recolhível `[Copilot CLI · modelo] tentativa N`.
@@ -145,7 +145,7 @@ Quando um modelo já produziu um rascunho, o script não tenta os modelos seguin
 ### 4.8 Informar o resultado
 
 - **Resumo da execução** (página da execução no Actions): pasta criada, quem preencheu o README e pendências.
-- **Saídas da etapa** para a publicação: `destino` (`UCxx/Tarefa-xx`) e `mensagem` do commit, por exemplo `Criada a tarefa 03 na UC05 (README pelo Copilot CLI · modelo padrão · token principal)`.
+- **Saídas da etapa** para a publicação: `destino` (`UCxx/Tarefa-xx`) e `mensagem` do commit, por exemplo `Criada a tarefa 03 na UC05 (README pelo Copilot CLI · modelo padrão · token de Helvecio)`.
 
 ## Etapa 5 — Publicar a tarefa
 

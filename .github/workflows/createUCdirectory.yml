@@ -50,12 +50,15 @@ on:
         type: boolean
         default: true
       Conta_Copilot:
-        description: "Token de qual conta do Copilot usar (os créditos gastos saem da cota dessa conta)"
+        description: "De quem é o token do Copilot a usar (os créditos gastos saem da cota dessa pessoa)"
         type: choice
-        default: principal
+        default: Helvecio
+        # Para acrescentar uma pessoa: escreva o nome dela abaixo (sem acento nem espaço) e crie o secret
+        # COPILOT_TOKEN_<NOME> com o token dela, em Settings > Secrets and variables > Actions.
+        # Ex.: "Maria" usa o secret COPILOT_TOKEN_MARIA. O valor do token NUNCA vai neste arquivo.
         options:
-          - principal
-          - professor
+          - Helvecio
+          - Antonio
 
 permissions:
   contents: write
@@ -97,12 +100,11 @@ jobs:
           INSTRUCOES: ${{ inputs.Instrucoes }}
           REFERENCIAS: ${{ inputs.Referencias }}
           USAR_COPILOT: ${{ inputs.Usar_Copilot }}
-          # Tokens pessoais (fine-grained) com a permissão "Copilot Requests", um por conta. O GITHUB_TOKEN
-          # automático do workflow NÃO dá acesso ao Copilot. O script entrega ao Copilot só o token da
-          # conta escolhida no formulário; se o secret dela estiver vazio, a tarefa sai só com o modelo.
+          # Token pessoal (fine-grained, permissão "Copilot Requests") da pessoa escolhida no formulário,
+          # lido do secret COPILOT_TOKEN_<NOME>. Só esse token é entregue ao Copilot; se o secret não
+          # existir, a tarefa sai só com o modelo. O GITHUB_TOKEN do workflow NÃO dá acesso ao Copilot.
           COPILOT_CONTA: ${{ inputs.Conta_Copilot }}
-          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
-          COPILOT_GITHUB_TOKEN_PROFESSOR: ${{ secrets.COPILOT_GITHUB_TOKEN_PROFESSOR }}
+          COPILOT_GITHUB_TOKEN: ${{ secrets[format('COPILOT_TOKEN_{0}', inputs.Conta_Copilot)] }}
           # Variáveis opcionais (Settings > Secrets and variables > Actions > Variables).
           COPILOT_MODELOS: ${{ vars.COPILOT_MODELOS }}
           COPILOT_TENTATIVAS: ${{ vars.COPILOT_TENTATIVAS }}
