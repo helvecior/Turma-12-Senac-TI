@@ -68,3 +68,9 @@ Primeiramente, vamos fazer essa mudança para a branch v3/worflow-versao-claude.
 Atualize também o arquivo de prompts que você tinha gerado por conta desse nosso chat
 
 > **Resultado:** este arquivo.
+
+## 7. Levar o tutorial de criação de tarefa para o LEIAME
+
+Tire a seção que ensina a como criar uma tarefa que está no arquivo README principal e adicione caso necessário na seção Como usar do arquivo LEIAME da pasta .github/criar tarefa.
+
+> **Resultado:** a seção "Como criar uma tarefa" saiu do README principal (e do menu do topo). O passo a passo (abrir o formulário, preencher os campos, conferir a execução) passou para a seção **Como usar** do `.github/criar-tarefa/LEIAME.md`, e a tabela "Se algo der errado" foi unida à tabela **Problemas comuns**. O README principal e o índice da UC05 agora apontam para o guia no LEIAME.
