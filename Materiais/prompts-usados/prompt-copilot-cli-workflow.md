@@ -1,3 +1,9 @@
+# Prompts usados: workflow "Criar tarefa" com o GitHub Copilot CLI
+
+Sequência de pedidos feitos ao Claude (Claude Code) na branch `v3/workflow-versao-claude`, em ordem. Abaixo de cada pedido há um resumo do que foi feito.
+
+## 1. Trocar as APIs de IA pelo Copilot CLI
+
 Quero testar uma ideia nova para o modelo de workflow.
 
 Vamos usar o copilot CLI para poder fazer as modificações do arquivo. Ele substituirá a parte da IA e não usará chaves API do jeito que estamos usando.
@@ -10,3 +16,55 @@ Alterações que vamos fazer:
 * adequar as pastas envolvidas no assunto para que elas reflitam as modificações feitas nessa seção
 
 Faça as alterações pedidas nos documentos que estão envolvidos no funcionamento do workflow, atualizando as informações de configuração e coloque um arquivo que explique os processos do workflow.
+
+> **Resultado:** o workflow passou a instalar o Copilot CLI e a usar o secret `COPILOT_GITHUB_TOKEN` (token *fine-grained* com a permissão "Copilot Requests"; o `GITHUB_TOKEN` do Actions não dá acesso ao Copilot). Saíram os provedores de API (GitHub Models, Gemini, OpenAI). O script passou a pedir ao Copilot que edite o README da tarefa com permissões mínimas e a conferir o resultado. Foram criados o guia de configuração (`LEIAME.md`) e o passo a passo do workflow (`PROCESSOS-WORKFLOW.md`). A aba **Agents** (Copilot coding agent) foi documentada como um recurso diferente do Copilot CLI.
+
+## 2. Esconder as configurações e usar uma branch só para o workflow?
+
+acho que é desnecessário que a pasta configurações fique à mostra para todos, a pasta do workflow também
+
+Será que não seria melhor que houve uma branch que só tivesse os arquivos necessários para desenvolver o workflow ?
+
+O script que é executado em python usa a pasta modelo-tarefa que está dentro de configurações para fazer as novas tarefas ? O scritp também usa o arquivo MODELO-README para modificar o modelo e fazer o readme desejado. Estou perguntando pois preciso saber se esses arquivos precisam continuar existindo..
+
+> **Resposta:** o script usa `MODELO-README.md`, `ementa.json`, as instruções do Copilot e o próprio script. Em repositório público uma branch não esconde arquivos, e o arquivo do workflow precisa ficar em `.github/workflows/` na `main` para o botão **Run workflow** aparecer. Foram oferecidas duas opções: uma branch só para o workflow ou mover a configuração para dentro de `.github/`.
+
+## 3. As subpastas da Modelo-Tarefa são necessárias?
+
+"Os .gitkeep dentro de Modelo-Tarefa também não são necessários, porque o script cria Materiais/ e Entregas/ por conta própria." Se o script cria as pastas neles mesmo, então não é necessário existir a pasta modelo-tarefa que tenhas as pastas prontas, elas estão criadas à toa então ?
+
+> **Resposta:** sim, as subpastas eram redundantes para o script; só o `MODELO-README.md` é indispensável.
+
+## 4. Resumo das duas modificações
+
+Estamos trabalhando com duas modificações diferentes.
+
+Me explique brevemente cada uma.
+
+> **Resposta:** (1) branch separada só com os arquivos do workflow; (2) simplificar o modelo, eliminando a pasta `Modelo-Tarefa` e deixando só o `MODELO-README.md`.
+
+## 5. Reorganizar a configuração dentro de `.github/`
+
+OK, não farei a de criar uma branch para o workflow apenas.
+
+Sobre a segunda modificação: você ofereceu isso aqui, há alguns chats atrás:
+
+"Mover Configuracoes/ para dentro de .github/ (por exemplo .github/tarefas/). Tudo continua numa branch só e com o mínimo de mudança. A pasta some da lista principal, onde .github aparece discreta no topo, como em quase todo repositório."
+
+Vamos organizar a segunda modificação, misturando algumas soluções que você ofereceu e gostei:
+
+* Acabar com a pasta: o MODELO-README.md fica solto junto da ementa.json. O script passa a criar a pasta da tarefa do zero, e isso exige uma pequena mudança nele.
+* mover configurações para .github, coloque o nome que você achar apropriado (eu acredito que configuracoes-create-tarefa é razoável), se achar um nome melhor, aplique.
+* vamos encontrar um nome melhor para esse workflow, qual você sugere ?
+
+Adeque os documentos necessários para que eles reflitam as modificações que serão feitas agora.
+
+Primeiramente, vamos fazer essa mudança para a branch v3/worflow-versao-claude.
+
+> **Resultado:** `Configuracoes/` foi substituída por `.github/criar-tarefa/` (modelo, ementa, script, instruções do Copilot e documentação). A pasta `Modelo-Tarefa` foi removida e o script cria a tarefa do zero. O workflow passou a se chamar **Criar tarefa**; o arquivo `createUCdirectory.yml` foi mantido para que a branch possa ser testada antes de ir para a `main` (sugestão: renomeá-lo para `criar-tarefa.yml` na hora do merge). LEIAME, PROCESSOS-WORKFLOW, README principal e índice da UC05 foram atualizados.
+
+## 6. Registrar os prompts
+
+Atualize também o arquivo de prompts que você tinha gerado por conta desse nosso chat
+
+> **Resultado:** este arquivo.
