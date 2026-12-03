@@ -101,6 +101,7 @@ copilot -p "<pedido>" \
   --allow-tool="write(<caminho>/UCxx/Tarefa-xx/README.md)" \
   --deny-tool=shell --deny-tool=memory \
   --secret-env-vars=COPILOT_GITHUB_TOKEN \
+  --available-tools view create edit str_replace apply_patch web_fetch \
   --allow-url=<domínio de cada referência> \
   --model <modelo>          # só se COPILOT_MODELOS estiver definida
 ```
@@ -108,6 +109,7 @@ copilot -p "<pedido>" \
 - `-p` executa o pedido em modo não interativo e encerra ao terminar.
 - O Copilot se autentica com o `COPILOT_GITHUB_TOKEN`. O `GITHUB_TOKEN` do workflow é retirado do ambiente do Copilot para não ser usado por engano.
 - Ele lê o README, escreve o roteiro **no próprio arquivo** e não pode rodar comandos, gravar outros arquivos nem usar a API do GitHub.
+- `--available-tools` deixa o modelo enxergar só as ferramentas de ler, criar/editar arquivo e abrir link. Como a descrição das ferramentas é reenviada a cada chamada ao modelo, esconder as que não são usadas reduz o consumo de créditos. A lista pode ser trocada pela variável `COPILOT_FERRAMENTAS`.
 - A saída do Copilot (incluindo o consumo de requisições) aparece no log, dentro de um grupo recolhível `[Copilot CLI · modelo] tentativa N`.
 - Cada execução tem limite de 10 minutos.
 

@@ -74,3 +74,25 @@ Atualize também o arquivo de prompts que você tinha gerado por conta desse nos
 Tire a seção que ensina a como criar uma tarefa que está no arquivo README principal e adicione caso necessário na seção Como usar do arquivo LEIAME da pasta .github/criar tarefa.
 
 > **Resultado:** a seção "Como criar uma tarefa" saiu do README principal (e do menu do topo). O passo a passo (abrir o formulário, preencher os campos, conferir a execução) passou para a seção **Como usar** do `.github/criar-tarefa/LEIAME.md`, e a tabela "Se algo der errado" foi unida à tabela **Problemas comuns**. O README principal e o índice da UC05 agora apontam para o guia no LEIAME.
+
+## 8. O Copilot apaga e recria o README: isso gasta mais?
+
+Fiz um teste e deu certo. No entanto lendo os processos descritos no workflow vi uma coisa: [log da execução mostrando o Copilot lendo o README, apagando, criando de novo e lendo outra vez]
+
+Ele esta lendo (ok), apagando e depois criando o arquivo. Isso não consome mais recursos do que editar o arquivo pronto ?
+
+Ou o script já possui o modelo do arquivo dentro dele ?
+
+> **Resposta:** apagar e recriar sai mais barato que editar trecho por trecho quando quase todas as linhas mudam (cada edição precisaria repetir o texto antigo e o novo, e cada chamada reenvia o contexto). O script não manda o modelo no pedido: grava o README pré-preenchido e o Copilot o lê. A maior parte do custo vem das instruções internas e da descrição das ferramentas do Copilot CLI, reenviadas a cada chamada.
+
+## 9. Economia estimada de esconder as ferramentas não usadas
+
+Antes de fazer o ajuste, qual a economia estimada de apenas o primeiro ajuste ?
+
+> **Resposta:** estimativa de 10% a 20% por execução (cerca de 0,05 a 0,10 crédito em 0,51), vinda da descrição das ferramentas que deixa de ser reenviada. A saída (o README) não muda. A medição real é comparar a linha "Tokens" e os "AI Credits" do log antes e depois.
+
+## 10. Aplicar o ajuste
+
+Quero que você faça a mudança sim
+
+> **Resultado:** o script passa `--available-tools view create edit str_replace apply_patch web_fetch` ao Copilot CLI (nomes conferidos no código da versão 1.0.120). A lista pode ser trocada pela variável `COPILOT_FERRAMENTAS`; o valor `*` desliga a restrição. LEIAME e PROCESSOS-WORKFLOW atualizados.

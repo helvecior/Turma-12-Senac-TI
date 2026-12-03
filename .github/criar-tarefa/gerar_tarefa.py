@@ -13,6 +13,8 @@ Variáveis de ambiente:
   COPILOT_MODELOS            modelos a tentar, separados por vírgula (vazio: modelo padrão do Copilot CLI)
   COPILOT_TENTATIVAS         quantas vezes pedir correções ao Copilot por modelo (padrão: 2)
   COPILOT_TIMEOUT            tempo máximo de cada execução do Copilot, em segundos (padrão: 600)
+  COPILOT_FERRAMENTAS        ferramentas que o Copilot enxerga, separadas por vírgula (padrão: FERRAMENTAS
+                             abaixo); "*" desliga a restrição e mostra todas as ferramentas da CLI
   COPILOT_BIN                caminho do executável (padrão: copilot)
 
 Se o Copilot não puder ser usado, a pasta é criada mesmo assim com o modelo pré-preenchido
@@ -35,6 +37,12 @@ INSTRUCOES_COPILOT = PASTA / "instrucoes-copilot.md"
 
 MAX_REFERENCIAS = 3
 ARQUIVOS_DA_TAREFA = {"README.md", "Materiais/.gitkeep", "Entregas/.gitkeep"}
+
+# Únicas ferramentas que o Copilot precisa para ler, escrever o README e abrir as referências.
+# Esconder as demais (terminal, busca, subagentes, tarefas, memória...) reduz o texto reenviado ao
+# modelo a cada chamada e, com isso, o consumo de créditos. Nomes conferidos no Copilot CLI 1.0.120:
+# o nome da ferramenta de edição muda conforme o modelo (edit/str_replace; apply_patch nos modelos GPT).
+FERRAMENTAS = ["view", "create", "edit", "str_replace", "apply_patch", "web_fetch"]
 
 
 # ---------------------------------------------------------------- mensagens no log
@@ -135,6 +143,10 @@ def executar_copilot(pedido, readme, urls, modelo):
                f"--allow-tool=write({readme})",                 # única escrita permitida
                "--deny-tool=shell", "--deny-tool=memory",       # nenhum comando de terminal
                "--secret-env-vars=COPILOT_GITHUB_TOKEN"]
+    ferramentas = [f.strip() for f in (os.environ.get("COPILOT_FERRAMENTAS") or ",".join(FERRAMENTAS)).split(",")
+                   if f.strip()]
+    if "*" not in ferramentas:
+        comando += ["--available-tools", *ferramentas]
     hosts = sorted({urlparse(u).hostname for u in urls if urlparse(u).hostname})
     if hosts:
         comando += [f"--allow-url={h}" for h in hosts]

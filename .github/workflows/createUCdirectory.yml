@@ -96,6 +96,7 @@ jobs:
           # Variáveis opcionais (Settings > Secrets and variables > Actions > Variables).
           COPILOT_MODELOS: ${{ vars.COPILOT_MODELOS }}
           COPILOT_TENTATIVAS: ${{ vars.COPILOT_TENTATIVAS }}
+          COPILOT_FERRAMENTAS: ${{ vars.COPILOT_FERRAMENTAS }}
         run: python3 .github/criar-tarefa/gerar_tarefa.py
 
       - name: Publicar a tarefa

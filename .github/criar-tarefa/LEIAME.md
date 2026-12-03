@@ -38,6 +38,7 @@ Em **Settings → Secrets and variables → Actions → Variables** (nenhuma é 
 | --- | --- | --- |
 | `COPILOT_MODELOS` | Modelo(s) do Copilot, separados por vírgula, tentados em ordem quando o anterior falha. Vazio: modelo padrão do Copilot CLI. | `claude-sonnet-4.5,gpt-5` |
 | `COPILOT_TENTATIVAS` | Quantos pedidos de correção o workflow pode fazer por modelo se o README sair com pendências. | `2` |
+| `COPILOT_FERRAMENTAS` | Ferramentas que o Copilot enxerga, separadas por vírgula. Vazio: só as de ler e escrever arquivos e abrir links (`view,create,edit,str_replace,apply_patch,web_fetch`). Use `*` para liberar todas, se uma versão nova da CLI renomear alguma delas. | `*` |
 | `COPILOT_CLI_VERSAO` | Versão do pacote `@github/copilot` instalado no runner. Vazio: a mais recente. Fixe uma versão se uma atualização da CLI quebrar algo. | `1.0.120` |
 
 Os nomes de modelo aceitos mudam com o tempo e dependem do seu plano. Para consultá-los, rode `copilot` no seu computador e use o comando `/model`.
@@ -100,6 +101,7 @@ O Copilot CLI roda em modo não interativo (`copilot -p`) com permissões mínim
 | Comandos de terminal | Bloqueados (`--deny-tool=shell`) |
 | Acesso à internet | Só os domínios dos links informados em **Referências** (`--allow-url`) |
 | Servidor MCP do GitHub | Desligado (`--disable-builtin-mcps`): o Copilot não abre issues, PRs nem commits |
+| Ferramentas visíveis | Só ler arquivo, criar/editar arquivo e abrir link (`--available-tools`). As demais nem são apresentadas ao modelo, o que também reduz o consumo de créditos. |
 | Token | Escondido das ferramentas (`--secret-env-vars`). O commit e o push são feitos pelo próprio workflow, não pelo Copilot. |
 
 Se o Copilot criar qualquer outro arquivo na pasta da tarefa, o script o apaga antes do commit, e só a pasta da tarefa entra no commit.
@@ -143,5 +145,5 @@ As pastas `Materiais/` e `Entregas/` de cada tarefa são criadas pelo script; n�
 | `secret COPILOT_GITHUB_TOKEN não configurado` | Secret ausente ou com outro nome | Siga a seção [Guardar o token](#3-guardar-o-token-no-repositório). |
 | `Authentication token found but could not be validated` ou `o Copilot CLI terminou com código 1` | Token expirado, clássico, sem a permissão **Copilot Requests** ou conta sem Copilot | Gere um novo token *fine-grained* com a permissão correta. |
 | Erro citando o modelo | Nome de modelo inexistente ou fora do seu plano em `COPILOT_MODELOS` | Apague a variável para usar o modelo padrão ou corrija o nome. |
-| `o Copilot não alterou o README` | O modelo respondeu sem editar o arquivo | Execute de novo; se persistir, troque o modelo em `COPILOT_MODELOS`. |
+| `o Copilot não alterou o README` | O modelo respondeu sem editar o arquivo, ou uma versão nova da CLI renomeou a ferramenta de edição | Execute de novo. Se persistir, crie a variável `COPILOT_FERRAMENTAS` com o valor `*` ou troque o modelo em `COPILOT_MODELOS`. |
 | `Arquivo inesperado removido` | O Copilot tentou criar outro arquivo | Nada: o script já descartou o arquivo. |
