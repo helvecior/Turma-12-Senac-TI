@@ -9,7 +9,9 @@ Variáveis de ambiente:
   TEMA, INSTRUCOES           descrição da tarefa; sem TEMA o README sai só com o modelo
   REFERENCIAS                links de apoio separados por espaço (opcional, até 3)
   USAR_COPILOT               "true" ou "false" (padrão: true)
-  COPILOT_GITHUB_TOKEN       token de acesso pessoal (fine-grained) com a permissão "Copilot Requests"
+  COPILOT_CONTA              de quem é o token do Copilot usado: "principal" (padrão) ou "professor"
+  COPILOT_GITHUB_TOKEN       token principal: PAT fine-grained com a permissão "Copilot Requests"
+  COPILOT_GITHUB_TOKEN_PROFESSOR   token do professor, com a mesma permissão (opcional)
   COPILOT_MODELOS            modelos a tentar, separados por vírgula (vazio: modelo padrão do Copilot CLI)
   COPILOT_TENTATIVAS         quantas vezes pedir correções ao Copilot por modelo (padrão: 2)
   COPILOT_TIMEOUT            tempo máximo de cada execução do Copilot, em segundos (padrão: 600)
@@ -37,6 +39,10 @@ INSTRUCOES_COPILOT = PASTA / "instrucoes-copilot.md"
 
 MAX_REFERENCIAS = 3
 ARQUIVOS_DA_TAREFA = {"README.md", "Materiais/.gitkeep", "Entregas/.gitkeep"}
+
+# Conta do Copilot escolhida no formulário -> secret com o token dessa conta.
+# A cota de créditos consumida é sempre a da conta dona do token.
+CONTAS = {"principal": "COPILOT_GITHUB_TOKEN", "professor": "COPILOT_GITHUB_TOKEN_PROFESSOR"}
 
 # Únicas ferramentas que o Copilot precisa para ler, escrever o README e abrir as referências.
 # Esconder as demais (terminal, busca, subagentes, tarefas, memória...) reduz o texto reenviado ao
@@ -135,7 +141,7 @@ def montar_pedido(readme_rel, codigo, uc, tema, instrucoes, urls, problemas=()):
     return "\n\n".join(partes) + "\n"
 
 
-def executar_copilot(pedido, readme, urls, modelo):
+def executar_copilot(pedido, readme, urls, modelo, token):
     """Roda o Copilot CLI em modo não interativo. Devolve o código de saída (124 = tempo esgotado)."""
     comando = [os.environ.get("COPILOT_BIN") or "copilot", "-p", pedido,
                "--no-color", "--no-ask-user", "--no-auto-update",
@@ -152,8 +158,10 @@ def executar_copilot(pedido, readme, urls, modelo):
         comando += [f"--allow-url={h}" for h in hosts]
     if modelo:
         comando += ["--model", modelo]
-    # O token do workflow (GITHUB_TOKEN) não serve para o Copilot: garante que só o PAT seja usado.
-    ambiente = {k: v for k, v in os.environ.items() if k not in ("GITHUB_TOKEN", "GH_TOKEN")}
+    # O Copilot recebe só o token da conta escolhida, sempre como COPILOT_GITHUB_TOKEN. Os demais tokens
+    # (o GITHUB_TOKEN do workflow, que não serve para o Copilot, e o da outra conta) ficam de fora.
+    ambiente = {k: v for k, v in os.environ.items() if k not in ("GITHUB_TOKEN", "GH_TOKEN", *CONTAS.values())}
+    ambiente["COPILOT_GITHUB_TOKEN"] = token
     try:
         return subprocess.run(comando, cwd=RAIZ, env=ambiente, stdin=subprocess.DEVNULL,
                               timeout=int(os.environ.get("COPILOT_TIMEOUT") or 600)).returncode
@@ -248,7 +256,7 @@ def validar(texto, modelo_pre, indicadores):
 
 # ---------------------------------------------------------------- orquestração do Copilot
 
-def preencher_com_copilot(destino, modelo_pre, codigo, uc, tema, instrucoes, urls):
+def preencher_com_copilot(destino, modelo_pre, codigo, uc, tema, instrucoes, urls, conta, token):
     """Devolve (texto, origem, pendencias). texto=None quando o Copilot não produziu resultado."""
     readme = destino / "README.md"
     readme_rel = readme.relative_to(RAIZ).as_posix()
@@ -257,14 +265,14 @@ def preencher_com_copilot(destino, modelo_pre, codigo, uc, tema, instrucoes, url
     melhor = None  # (qtd_problemas, texto, origem, problemas)
 
     for modelo in modelos:
-        origem = "Copilot CLI · " + (modelo or "modelo padrão")
+        origem = f"Copilot CLI · {modelo or 'modelo padrão'} · token {conta}"
         readme.write_text(modelo_pre, encoding="utf-8")
         problemas = []
         for tentativa in range(1, tentativas + 1):
             antes = readme.read_text(encoding="utf-8")
             pedido = montar_pedido(readme_rel, codigo, uc, tema, instrucoes, urls, problemas)
             grupo(f"[{origem}] tentativa {tentativa}")
-            codigo_saida = executar_copilot(pedido, readme, urls, modelo)
+            codigo_saida = executar_copilot(pedido, readme, urls, modelo, token)
             grupo()
             remover_extras(destino)
             if codigo_saida != 0:
@@ -311,6 +319,11 @@ def main():
     tema = " ".join(os.environ.get("TEMA", "").split())
     instrucoes = os.environ.get("INSTRUCOES", "").strip()
     usar_copilot = os.environ.get("USAR_COPILOT", "true").strip().lower() != "false"
+    conta = (os.environ.get("COPILOT_CONTA") or "principal").strip().lower()
+    if conta not in CONTAS:
+        sys.exit(f"Conta do Copilot desconhecida: {conta}. Use: " + ", ".join(CONTAS))
+    secret = CONTAS[conta]
+    token = os.environ.get(secret, "").strip()
 
     uc = carregar_uc(codigo)
     modelo_pre = pre_preencher(MODELO_README.read_text(encoding="utf-8").replace("\r\n", "\n"),
@@ -324,11 +337,13 @@ def main():
         motivo = "campo Tema não preenchido"
     elif not uc or not uc.get("indicadores"):
         motivo = f"{codigo} sem indicadores em .github/criar-tarefa/ementa.json"
-    elif not os.environ.get("COPILOT_GITHUB_TOKEN"):
-        motivo = "secret COPILOT_GITHUB_TOKEN não configurado (veja .github/criar-tarefa/LEIAME.md)"
+    elif not token:
+        motivo = (f"token {conta} escolhido, mas o secret {secret} não está configurado "
+                  "(veja .github/criar-tarefa/LEIAME.md)")
     else:
         urls = urls_referencias(os.environ.get("REFERENCIAS", ""))
-        texto, origem, pendencias = preencher_com_copilot(destino, modelo_pre, codigo, uc, tema, instrucoes, urls)
+        texto, origem, pendencias = preencher_com_copilot(destino, modelo_pre, codigo, uc, tema, instrucoes, urls,
+                                                       conta, token)
         if not texto:
             motivo = "o Copilot CLI não preencheu o README (veja os avisos no log)"
 

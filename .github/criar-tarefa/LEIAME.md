@@ -11,9 +11,18 @@ Esta versão substitui a anterior, que chamava APIs de IA (GitHub Models, Gemini
 ### 1. Pré-requisitos
 
 - Uma conta do GitHub com um plano do **GitHub Copilot** que inclua o Copilot CLI. Se a conta pertencer a uma organização, o administrador não pode ter desativado o Copilot CLI nas políticas.
-- Cada execução com Tema consome **requisições premium (ou créditos de IA)** da cota mensal dessa conta: uma por pedido ao Copilot, e o workflow faz no máximo `COPILOT_TENTATIVAS` pedidos por tarefa (padrão: 2).
+- Cada execução com Tema consome **requisições premium (ou créditos de IA)** da cota mensal da conta dona do token escolhido no formulário: uma por pedido ao Copilot, e o workflow faz no máximo `COPILOT_TENTATIVAS` pedidos por tarefa (padrão: 2).
 
 ### 2. Criar o token de acesso ao Copilot
+
+O workflow aceita dois tokens, de contas diferentes, e quem executa escolhe no formulário qual usar:
+
+| Conta no formulário | Secret | Obrigatório |
+| --- | --- | --- |
+| `principal` (padrão) | `COPILOT_GITHUB_TOKEN` | Não, mas sem ele o Copilot só funciona com o token do professor |
+| `professor` | `COPILOT_GITHUB_TOKEN_PROFESSOR` | Não |
+
+Cada dono de token cria o seu, com os passos abaixo, na própria conta.
 
 O `GITHUB_TOKEN` automático do GitHub Actions **não** dá acesso ao Copilot. É preciso um token pessoal *fine-grained* da conta que tem o Copilot. Tokens clássicos (`ghp_...`) não são aceitos pelo Copilot CLI.
 
@@ -26,9 +35,13 @@ O `GITHUB_TOKEN` automático do GitHub Actions **não** dá acesso ao Copilot. �
 ### 3. Guardar o token no repositório
 
 1. No repositório da turma, abra **Settings → Secrets and variables → Actions → Secrets**.
-2. Clique em **New repository secret**, use o nome **`COPILOT_GITHUB_TOKEN`** e cole o valor.
+2. Clique em **New repository secret**, use o nome **`COPILOT_GITHUB_TOKEN`** (token principal) ou **`COPILOT_GITHUB_TOKEN_PROFESSOR`** (token do professor) e cole o valor.
 
-Sem esse secret o workflow continua funcionando: a pasta é criada só com o modelo e o resumo da execução avisa que o Copilot não foi usado.
+Num repositório pessoal, só o dono do repositório consegue criar secrets. Se o professor não for o dono, ele gera o token na conta dele e o entrega ao dono para cadastrar. Depois de salvo, o valor de um secret não pode mais ser visto por ninguém, nem pelo dono: só substituído ou apagado.
+
+Se o secret da conta escolhida não existir, o workflow continua funcionando: a pasta é criada só com o modelo e o resumo da execução avisa qual secret está faltando.
+
+> **Atenção:** qualquer pessoa com permissão de escrita no repositório consegue executar o workflow e escolher qualquer um dos dois tokens. Os créditos gastos saem da conta dona do token escolhido.
 
 ### 4. Variáveis opcionais
 
@@ -64,6 +77,7 @@ Use o workflow **Criar tarefa** sempre que a turma precisar de uma nova tarefa. 
 | **O que os alunos devem fazer** | Opcional. Ambiente, ferramentas, etapas, regras e forma de entrega. | `Três PCs por bancada, switch não gerenciável, cabos T568B feitos pelos alunos, IPs 192.168.10.x, validar com ping. Entrega por Pull Request com prints.` |
 | **Links de fontes/documentos de apoio** | Opcional. Até 3 links separados por espaço. São os únicos endereços que o Copilot pode abrir. | `https://link-1 https://link-2` |
 | **Preencher o README com o GitHub Copilot CLI** | Deixe marcado para o Copilot escrever o roteiro. Desmarque para criar só o modelo. | marcado |
+| **Token de qual conta do Copilot usar** | `principal` usa o secret `COPILOT_GITHUB_TOKEN`; `professor` usa o `COPILOT_GITHUB_TOKEN_PROFESSOR`. Os créditos saem da cota dessa conta. | `principal` |
 
 Quanto mais concretas as instruções (ambiente, ferramentas, versões, caminhos de rede, forma de entrega), melhor o roteiro. O Copilot foi orientado a **não inventar** IPs, caminhos, arquivos ou links que você não informou.
 
@@ -102,7 +116,7 @@ O Copilot CLI roda em modo não interativo (`copilot -p`) com permissões mínim
 | Acesso à internet | Só os domínios dos links informados em **Referências** (`--allow-url`) |
 | Servidor MCP do GitHub | Desligado (`--disable-builtin-mcps`): o Copilot não abre issues, PRs nem commits |
 | Ferramentas visíveis | Só ler arquivo, criar/editar arquivo e abrir link (`--available-tools`). As demais nem são apresentadas ao modelo, o que também reduz o consumo de créditos. |
-| Token | Escondido das ferramentas (`--secret-env-vars`). O commit e o push são feitos pelo próprio workflow, não pelo Copilot. |
+| Token | O Copilot recebe só o token da conta escolhida; o da outra conta e o `GITHUB_TOKEN` do workflow ficam fora do ambiente dele. O token também fica escondido das ferramentas (`--secret-env-vars`). O commit e o push são feitos pelo próprio workflow, não pelo Copilot. |
 
 Se o Copilot criar qualquer outro arquivo na pasta da tarefa, o script o apaga antes do commit, e só a pasta da tarefa entra no commit.
 
@@ -129,7 +143,7 @@ As pastas `Materiais/` e `Entregas/` de cada tarefa são criadas pelo script; n�
 ## Limites conhecidos
 
 - O Copilot só acessa na internet os links informados em **Referências**. O restante do conteúdo técnico vem do conhecimento do modelo e das suas instruções.
-- Ao esgotar a cota mensal do Copilot da conta do token, o Copilot CLI falha e a pasta é criada só com o modelo.
+- Ao esgotar a cota mensal do Copilot da conta do token escolhido, o Copilot CLI falha e a pasta é criada só com o modelo. O workflow não troca sozinho para o outro token: execute de novo escolhendo a outra conta (apague antes a pasta criada ou use outro número).
 - O token *fine-grained* expira na data escolhida. Quando expirar, gere outro e atualize o secret `COPILOT_GITHUB_TOKEN`.
 - O README gerado é um rascunho de qualidade: revise antes de divulgar para a turma.
 
@@ -142,7 +156,7 @@ As pastas `Materiais/` e `Entregas/` de cada tarefa são criadas pelo script; n�
 | `A pasta UCxx/Tarefa-xx já existe` | Número já usado nessa UC | Abra a pasta pela aba **Code** para acrescentar o material, ou execute de novo com outro número. |
 | `Informe um número de 01 a 99, usando dois dígitos` | Número com um dígito ou fora do intervalo | Abra o formulário de novo e use, por exemplo, `03`. |
 | README saiu só com o modelo, sem roteiro | Ver o motivo no resumo da execução | Confira as linhas abaixo. |
-| `secret COPILOT_GITHUB_TOKEN não configurado` | Secret ausente ou com outro nome | Siga a seção [Guardar o token](#3-guardar-o-token-no-repositório). |
+| `token ... escolhido, mas o secret ... não está configurado` | O secret da conta escolhida no formulário está ausente ou com outro nome | Siga a seção [Guardar o token](#3-guardar-o-token-no-repositório) ou execute de novo escolhendo a outra conta. |
 | `Authentication token found but could not be validated` ou `o Copilot CLI terminou com código 1` | Token expirado, clássico, sem a permissão **Copilot Requests** ou conta sem Copilot | Gere um novo token *fine-grained* com a permissão correta. |
 | Erro citando o modelo | Nome de modelo inexistente ou fora do seu plano em `COPILOT_MODELOS` | Apague a variável para usar o modelo padrão ou corrija o nome. |
 | `o Copilot não alterou o README` | O modelo respondeu sem editar o arquivo, ou uma versão nova da CLI renomeou a ferramenta de edição | Execute de novo. Se persistir, crie a variável `COPILOT_FERRAMENTAS` com o valor `*` ou troque o modelo em `COPILOT_MODELOS`. |

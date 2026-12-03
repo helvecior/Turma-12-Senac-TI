@@ -110,3 +110,11 @@ Dessa vez o cli não apagou e criou o arquivo, porquê ?
 pode tirar o str_replace da lista, tire também a UC 05 e 06, renomeie a uc13 para UC do teste. atualize o arquivos de prompts dessa conversa
 
 > **Resultado:** `str_replace` saiu da lista de ferramentas (script, LEIAME e PROCESSOS-WORKFLOW). As pastas `UC05/` e `UC06/` (tarefas de teste com o modelo vazio e o índice da UC05) foram apagadas, e a UC05 deixou de ter link no README principal. A pasta `UC13/`, com as duas tarefas geradas nos testes do Copilot, foi renomeada para `UC-Teste/`.
+
+## 13. Identificar quem pediu os commits e permitir o token do professor
+
+Antes disso, gostaria que você colocasse nas descrições dos commits que você fez que fui eu que mandei fazer. Para as pessoas que virem os commits saberem quem ordenou que eles fossem executados.
+
+Também gostaria de acrescentar a opção de meu professor acrescentar o token do copilot dele, se desse para escolher qual o token de quem seria usada para realizar o workflow seria bom , acrescente essa opção.
+
+> **Resultado:** todos os commits feitos pelo Claude nesta branch ganharam a linha `Solicitado-por: Helvecio Resende Chaves (GitHub: helvecior)` na descrição. Para isso o histórico da branch foi reescrito e enviado com push forçado, e os identificadores (SHA) dos commits mudaram. O formulário ganhou o campo **Token de qual conta do Copilot usar** (`principal` ou `professor`), ligado aos secrets `COPILOT_GITHUB_TOKEN` e `COPILOT_GITHUB_TOKEN_PROFESSOR`. O Copilot recebe só o token escolhido, e a conta usada aparece no log, no resumo e na mensagem do commit. LEIAME e PROCESSOS-WORKFLOW atualizados.

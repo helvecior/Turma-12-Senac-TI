@@ -49,6 +49,13 @@ on:
         description: "Preencher o README com o GitHub Copilot CLI"
         type: boolean
         default: true
+      Conta_Copilot:
+        description: "Token de qual conta do Copilot usar (os créditos gastos saem da cota dessa conta)"
+        type: choice
+        default: principal
+        options:
+          - principal
+          - professor
 
 permissions:
   contents: write
@@ -90,9 +97,12 @@ jobs:
           INSTRUCOES: ${{ inputs.Instrucoes }}
           REFERENCIAS: ${{ inputs.Referencias }}
           USAR_COPILOT: ${{ inputs.Usar_Copilot }}
-          # Token pessoal (fine-grained) com a permissão "Copilot Requests". O GITHUB_TOKEN automático
-          # do workflow NÃO dá acesso ao Copilot, por isso é preciso este secret.
+          # Tokens pessoais (fine-grained) com a permissão "Copilot Requests", um por conta. O GITHUB_TOKEN
+          # automático do workflow NÃO dá acesso ao Copilot. O script entrega ao Copilot só o token da
+          # conta escolhida no formulário; se o secret dela estiver vazio, a tarefa sai só com o modelo.
+          COPILOT_CONTA: ${{ inputs.Conta_Copilot }}
           COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          COPILOT_GITHUB_TOKEN_PROFESSOR: ${{ secrets.COPILOT_GITHUB_TOKEN_PROFESSOR }}
           # Variáveis opcionais (Settings > Secrets and variables > Actions > Variables).
           COPILOT_MODELOS: ${{ vars.COPILOT_MODELOS }}
           COPILOT_TENTATIVAS: ${{ vars.COPILOT_TENTATIVAS }}
