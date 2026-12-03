@@ -28,47 +28,69 @@ on:
         description: "Número da tarefa (ex.: 03)"
         type: string
         required: true
+      Tema:
+        description: "Tema da tarefa (ex.: Redefinição de senha do Windows com Hiren's BootCD PE). Deixe vazio para criar só o modelo."
+        type: string
+        required: false
+      Instrucoes:
+        description: "O que os alunos devem fazer: ambiente, ferramentas, etapas, regras e forma de entrega"
+        type: string
+        required: false
+      Referencias:
+        description: "Links de apoio separados por espaço (opcional, até 3)"
+        type: string
+        required: false
+      Usar_IA:
+        description: "Preencher o README com IA"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
+  models: read
+
+concurrency:
+  group: criar-tarefa-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   criar-tarefa:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
       - name: Baixar o repositório
         uses: actions/checkout@v6
 
-      - name: Copiar o modelo e publicar a tarefa
-        shell: bash
+      - name: Criar a pasta e gerar o README
+        id: gerar
         env:
           UC: ${{ inputs.UC }}
           NUMERO: ${{ inputs.Numero }}
+          TEMA: ${{ inputs.Tema }}
+          INSTRUCOES: ${{ inputs.Instrucoes }}
+          REFERENCIAS: ${{ inputs.Referencias }}
+          USAR_IA: ${{ inputs.Usar_IA }}
+          # Ordem de tentativa dos provedores (Settings > Secrets and variables > Actions > Variables).
+          IA_PROVEDORES: ${{ vars.IA_PROVEDORES || 'github,gemini' }}
+          IA_MODELO_GITHUB: ${{ vars.IA_MODELO_GITHUB }}
+          IA_MODELO_GEMINI: ${{ vars.IA_MODELO_GEMINI }}
+          IA_MODELO_OPENAI: ${{ vars.IA_MODELO_OPENAI }}
+          # Credenciais: o GITHUB_TOKEN é automático; as demais são secrets opcionais.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python3 Configuracoes/ia/gerar_tarefa.py
+
+      - name: Publicar a tarefa
+        shell: bash
+        env:
+          DESTINO: ${{ steps.gerar.outputs.destino }}
+          MENSAGEM: ${{ steps.gerar.outputs.mensagem }}
         run: |
-          if [[ ! "$NUMERO" =~ ^[0-9]{2}$ || "$NUMERO" == "00" ]]; then
-            echo "Informe um número de 01 a 99, usando dois dígitos."
-            exit 1
-          fi
-
-          destino="$UC/Tarefa-$NUMERO"
-
-          if [[ -e "$destino" ]]; then
-            echo "A pasta $destino já existe."
-            exit 1
-          fi
-
-          mkdir -p -- "$UC"
-          cp -r -- Configuracoes/Modelo-Tarefa "$destino"
-          mv $destino/MODELO-README.md $destino/README.md
-          
-          sed -i \
-          -e "s/{{ UC }}/$UC/g" \
-          -e "s/{{ NUMERO }}/$NUMERO/g" \
-          "$destino/README.md"
-
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- "$destino"
-          git commit -m "Criada a tarefa $NUMERO na $UC"
-          git push
+          git add -- "$DESTINO"
+          git commit -m "$MENSAGEM"
+          git pull --rebase --quiet origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
