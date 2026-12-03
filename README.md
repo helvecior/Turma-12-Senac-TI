@@ -20,6 +20,16 @@ Descrição: Este acervo reúne os enunciados, os modelos e os materiais de estu
 
 [Unidades curriculares](#unidades-curriculares) · [Avisos e links importantes](#avisos-e-links-importantes) · [Recurso didático complementar](#recurso-didático-complementar) · [Guia de Git e GitHub](#guia-de-git-e-github) · [AVA da turma](https://ava.mg.senac.br/edu/course/view.php?id=18936)
 
+## Organização do repositório
+
+O curso tem 16 unidades. As UCs com pasta publicada têm um link no índice. O [repositório da turma](https://github.com/helvecior/Turma-12-Senac-TI) também pode ser consultado online. Cada unidade pode receber várias tarefas, e cada tarefa tem a mesma estrutura: um `README.md` com o roteiro e as pastas abaixo. O workflow **Criar tarefa** monta essa estrutura sozinho. Para usá-lo, veja o [guia do workflow](./.github/criar-tarefa/LEIAME.md#como-usar).
+
+| Dentro de cada tarefa | O que guardar | Exemplo |
+| --- | --- | --- |
+| `Entregas/` | O que o aluno ou grupo produziu. Quando houver várias entregas, use uma subpasta por autor ou equipe. | `Entregas/Grupo-02/Relatorio.pdf` |
+| `Materiais/` | Enunciados, materiais de apoio, instruções, regras, modelos e licenças. | Manual de apoio ou `links.md` com o repositório de exemplo. |
+
+Se a própria **entrega** estiver no GitHub, registre o link em `Entregas/`, junto com o nome do trabalho. A finalidade do arquivo determina a pasta.
 ## Unidades curriculares
 
 | Pasta | Título da unidade curricular |
@@ -60,16 +70,6 @@ Descrição: Este acervo reúne os enunciados, os modelos e os materiais de estu
 | Aprendendo a aprender: ferramentas mentais poderosas para ajudá-lo a dominar assuntos difíceis (em Português) | [Abrir no AVA](https://ava.mg.senac.br/edu/mod/url/view.php?id=615665) · [Acesso direto](https://www.coursera.org/learn/aprender) |
 | Diferença entre GB e GiB | [Abrir no AVA](https://ava.mg.senac.br/edu/mod/resource/view.php?id=601918) |
 
-## Organização do repositório
-
-O curso tem 16 unidades. As UCs com pasta publicada têm um link no índice. O [repositório da turma](https://github.com/helvecior/Turma-12-Senac-TI) também pode ser consultado online. Cada unidade pode receber várias tarefas, e cada tarefa tem a mesma estrutura: um `README.md` com o roteiro e as pastas abaixo. O workflow **Criar tarefa** monta essa estrutura sozinho. Para usá-lo, veja o [guia do workflow](./.github/criar-tarefa/LEIAME.md#como-usar).
-
-| Dentro de cada tarefa | O que guardar | Exemplo |
-| --- | --- | --- |
-| `Entregas/` | O que o aluno ou grupo produziu. Quando houver várias entregas, use uma subpasta por autor ou equipe. | `Entregas/Grupo-02/Relatorio.pdf` |
-| `Materiais/` | Enunciados, materiais de apoio, instruções, regras, modelos e licenças. | Manual de apoio ou `links.md` com o repositório de exemplo. |
-
-Se a própria **entrega** estiver no GitHub, registre o link em `Entregas/`, junto com o nome do trabalho. A finalidade do arquivo determina a pasta.
 
 ## Guia de Git e GitHub
 
