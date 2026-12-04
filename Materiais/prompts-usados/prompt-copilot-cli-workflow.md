@@ -148,3 +148,33 @@ como você faz para não enviar documentos ou pastas que foram modificados ?
 Na main, remova as pastas das UC's 05 e 06.
 
 > **Resultado:** em vez de fazer merge da branch inteira, foi montado um commit a partir da `main` com só `.github/`, `Materiais/` e `README.md` copiados da branch (`git checkout v3/workflow-versao-claude -- .github Materiais README.md`). A pasta antiga `Configuracoes/` saiu da `main`, porque seu conteúdo foi movido para `.github/criar-tarefa/` e `Materiais/Arquivos do Curso/`. A contagem de atividades por UC saiu de "Materiais da turma". Nenhuma pasta de UC foi enviada; a UC05 já tinha sido apagada da `main` e a UC06 nunca esteve lá. O `.gitignore` não foi usado porque ele só evita que arquivos novos sejam rastreados: não esconde arquivos já versionados nem filtra o que entra num merge.
+
+## 16. Fontes para aprender a criar workflows
+
+Eu vou tentar fazer esse workflow sozinho, vai ser bom para eu praticar as minhas habilidades de programação... Você tem alguma fonte para eu aprender a como construir workflows?
+
+> **Resposta:** documentação do GitHub Actions em português, curso prático "Hello GitHub Actions" (GitHub Skills), páginas de referência (sintaxe, eventos, contextos e expressões), o verificador actionlint e dicas para o workflow de contagem de atividades.
+
+## 17. Foi um rebase?
+
+O que você fez ficou registrado como um rebase ?
+
+> **Resposta:** não. Na `main` entraram commits novos com push normal. Na branch, as descrições foram reescritas com `git filter-branch` e enviadas com push forçado, o que tem efeito parecido com o de um rebase (SHAs novos), mas o Git não registra qual comando foi usado.
+
+## 18. Dava para fazer com rebase?
+
+não tinha como fazer isso em forma de rebase ?
+
+> **Resposta:** sim, com `git rebase -i --rebase-merges` e `reword`, com o mesmo resultado (SHAs novos e push forçado). O `filter-branch` foi usado porque o modo interativo não funciona no ambiente do Claude e porque a mesma linha precisava ir em vários commits.
+
+## 19. Importa como os arquivos chegaram à main?
+
+Você acha que importa muito qual a maneira que os arquivos novos foram parar na branch main ?
+
+> **Resposta:** para o funcionamento, não. Para o histórico, sim: com um commit único, a sequência detalhada de mudanças ficava só na branch.
+
+## 20. Refazer a junção na main com o histórico detalhado
+
+Eu quero que você refaça o processo de juntar os arquivos na main de uma maneira que não se perca o registro do historico dos commits. Lembre-se de quais arquivos devem ir e quais não devem. Eu quero a história detalhada ao passar os arquivos para a main, por isso estou pedindo para refazer...
+
+> **Resultado:** a história da branch a partir do ponto de separação (`7ba1a26`) foi copiada com `git filter-branch`, mantendo em cada commit só as mudanças em `.github/`, `Materiais/`, `README.md` e `Configuracoes/`. Commits que só mexiam em pastas de UC e o arquivo `workflow-readme-ia-v3.zip` ficaram de fora, e sobraram 14 commits com autores, datas e mensagens originais. Por escolha do Helvecio, a `main` voltou ao commit `12d27f2` e recebeu esses commits por um merge (`b684bb9`), com push forçado; os commits únicos `c301b91` e `4741e4e` saíram do histórico. O conteúdo final da `main` ficou idêntico ao anterior.
