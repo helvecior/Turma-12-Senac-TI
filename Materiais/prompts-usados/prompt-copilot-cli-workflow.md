@@ -130,3 +130,21 @@ Coloque o meu nome no do principal e antonio no do professor.
 Gostaria que fosse possivel adicionar outros tokens...
 
 > **Resultado:** o campo do formulário passou a listar o nome do dono de cada token (`Helvecio`, padrão, e `Antonio`). Cada nome usa o secret `COPILOT_TOKEN_<NOME>` (`COPILOT_TOKEN_HELVECIO`, `COPILOT_TOKEN_ANTONIO`), encontrado pelo workflow a partir do nome escolhido. Para acrescentar alguém: o nome entra na lista `options` do input `Conta_Copilot` e o token entra num secret novo; o valor do token nunca vai no arquivo do workflow. O script não precisa mais ser alterado para isso e só recebe o token da pessoa escolhida. Os secrets antigos `COPILOT_GITHUB_TOKEN` e `COPILOT_GITHUB_TOKEN_PROFESSOR` deixaram de ser usados. LEIAME (nova seção "Acrescentar outra pessoa") e PROCESSOS-WORKFLOW atualizados.
+
+## 15. Levar as mudanças para a main
+
+fiz o teste com o token novo e deu certo. Agora, quero juntar as modificações feitas na main.
+
+Não envie nenhuma UC da branch, nem a uc teste.
+
+Envie o .github, materiais e readme.
+
+Remova do README principal, na seção materiais da turma, a quantidade de atividades por UC, já que esse dado tem que ficar sendo atualizado constantemente manualmente (vou manter a não ser que tenha uma maneira de atualizar automaticamente).
+
+Para você não enviar as ucs, você colocar gitignore nelas,?
+
+como você faz para não enviar documentos ou pastas que foram modificados ?
+
+Na main, remova as pastas das UC's 05 e 06.
+
+> **Resultado:** em vez de fazer merge da branch inteira, foi montado um commit a partir da `main` com só `.github/`, `Materiais/` e `README.md` copiados da branch (`git checkout v3/workflow-versao-claude -- .github Materiais README.md`). A pasta antiga `Configuracoes/` saiu da `main`, porque seu conteúdo foi movido para `.github/criar-tarefa/` e `Materiais/Arquivos do Curso/`. A contagem de atividades por UC saiu de "Materiais da turma". Nenhuma pasta de UC foi enviada; a UC05 já tinha sido apagada da `main` e a UC06 nunca esteve lá. O `.gitignore` não foi usado porque ele só evita que arquivos novos sejam rastreados: não esconde arquivos já versionados nem filtra o que entra num merge.

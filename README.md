@@ -16,7 +16,7 @@ git remote -v
 
 Descrição: Este acervo reúne os enunciados, os modelos e os materiais de estudo da Turma 12 de Técnico em Informática do Senac. Escolha a unidade curricular na tabela para abrir o índice de tarefas.
 
-**Materiais da turma** · [UC01 — 23 atividades](./UC01/README.md) · [UC02 — 14 atividades](./UC02/README.md) · [UC03 — 11 atividades](./UC03/README.md) · [UC04 — 2 atividades](./UC04/README.md)
+**Materiais da turma** · [UC01](./UC01/README.md) · [UC02](./UC02/README.md) · [UC03](./UC03/README.md) · [UC04](./UC04/README.md)
 
 [Unidades curriculares](#unidades-curriculares) · [Avisos e links importantes](#avisos-e-links-importantes) · [Recurso didático complementar](#recurso-didático-complementar) · [Guia de Git e GitHub](#guia-de-git-e-github) · [AVA da turma](https://ava.mg.senac.br/edu/course/view.php?id=18936)
 
