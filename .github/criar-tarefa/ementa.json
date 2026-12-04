@@ -1,0 +1,201 @@
+{
+  "referencia": "Plano de Curso – Técnico em Informática (Senac). Fonte: Materiais/Arquivos do Curso/Plano_de_Curso-Técnico_em_Informática.pdf",
+  "unidades": {
+    "UC01": {
+      "nome": "Planejar e executar a montagem de computadores",
+      "horas": 84,
+      "indicadores": {
+        "1": "Descreve as funcionalidades e aplicações da arquitetura de computadores, de acordo com as orientações técnicas do fabricante.",
+        "2": "Utiliza medidas de prevenção contra descargas eletrostáticas, de acordo com as orientações do fabricante.",
+        "3": "Testa componentes de computadores e periféricos, de acordo com as recomendações técnicas.",
+        "4": "Configura os componentes do computador conforme recomendações técnicas.",
+        "5": "Monta computadores conforme as recomendações e os procedimentos técnicos de fabricantes.",
+        "6": "Configura os parâmetros de inicialização da máquina conforme recomendações técnicas.",
+        "7": "Realiza inspeção final do equipamento conforme recomendações técnicas."
+      },
+      "orientacoes": "Sugere-se o desenvolvimento de atividades práticas, baseadas em estudos de caso, para o planejamento e execução da montagem e desmontagem de microcomputadores, observando-se as normas de segurança elétrica, bem como a compatibilidade ente os módulos semelhantes dos diversos fabricantes. Sugere-se, também, fazer uso do jogo Simulador de Defeitos, desenvolvido pela Intel e distribuído gratuitamente. Por meio do jogo, o docente pode trabalhar, de forma lúdica, os principais defeitos de hardware e software que um Assistente de Suporte e Manutenção de Computadores encontrará em seu dia a dia profissional. O simulador de defeitos pode ser baixado por meio do link abaixo. Disponível em: <https://docente.ifrn.edu.br/aryalves/disciplinas/semestre-letivo-2015.1/manutencao-de- computadores/simulador-de-defeitos-da-intel/view>. Acesso em 07 mar. 2025."
+    },
+    "UC02": {
+      "nome": "Planejar e executar a instalação de hardware e software para computadores",
+      "horas": 96,
+      "indicadores": {
+        "1": "Organiza os recursos de hardware conforme as necessidades da demanda e o ambiente de trabalho.",
+        "2": "Realiza a preparação física dos computadores e seus periféricos para a instalação dos sistemas operacionais e dos aplicativos, conforme as recomendações dos fabricantes.",
+        "3": "Verifica a compatibilidade das especificações técnicas do computador de acordo com os requisitos do sistema operacional e aplicativos a serem instalados.",
+        "4": "Instala, atualiza e configura sistemas operacionais conforme legislação vigente de proteção à propriedade intelectual de programa de computador e especificações técnicas do hardware.",
+        "5": "Instala, configura e atualiza aplicativos de segurança conforme as recomendações do fabricante.",
+        "6": "Instala e atualiza BIOS, firmware e drivers dos computadores e periféricos conforme as recomendações do fabricante.",
+        "7": "Configura e testa adaptadores de rede, redes Small Office Home Office (Soho) e dispositivos móveis, periféricos e a conectividade da rede conforme as especificações técnicas."
+      },
+      "orientacoes": "Sugere-se que as aulas sejam desenvolvidas com atividades em grupo que envolvam as boas práticas da montagem e configuração do hardware e instalação de software seguindo as recomendações técnicas dos fabricantes e desenvolvedores, baseadas em estudos de caso. Sugere-se que o docente convide um especialista para a formação de uma mesa redonda com os alunos, onde seja exposta a experiência profissional do convidado e seja indicado os rumos do mercado de serviços em manutenção em computadores."
+    },
+    "UC03": {
+      "nome": "Planejar e executar a manutenção de computadores",
+      "horas": 72,
+      "indicadores": {
+        "1": "Planeja e organiza a utilização dos recursos conforme as necessidades da demanda do cliente e o ambiente de trabalho.",
+        "2": "Realiza as etapas do processo de segurança e restauração (backup e restore) dos dados do computador conforme normas, procedimentos técnicos e legislação vigente.",
+        "3": "Verifica o funcionamento do hardware, utilizando ferramentas e técnicas para diagnóstico de falhas, de acordo com as recomendações das normas técnicas dos fabricantes.",
+        "4": "Verifica o funcionamento do software, utilizando técnicas para diagnóstico de falhas, de acordo com as recomendações dos fabricantes.",
+        "5": "Verifica e corrige problemas físicos, lógicos e de conectividade de acordo com as recomendações dos fabricantes.",
+        "6": "Instala os pacotes de atualização do sistema operacional de acordo com as recomendações técnicas.",
+        "7": "Testa o funcionamento do computador, dos periféricos e a conectividade da rede por meio de instrumentos e softwares específicos conforme as recomendações técnicas de cada fabricante."
+      },
+      "orientacoes": "Sugere-se que o docente desenvolva as aulas por meio de estudos de casos reais a serem utilizados nas atividades de manutenção preventiva e corretiva, simulando defeitos nos equipamentos para que os alunos realizem experimentação das diversas formas de utilização das ferramentas de diagnóstico e reparos. Sugere-se, também, que o docente proponha visitas técnicas e discussões com profissionais especializados em manutenção de microcomputadores. Sugere-se, ainda, que os alunos elaborem um checklist de falhas e defeitos."
+    },
+    "UC04": {
+      "nome": "Projeto Integrador Assistente de Suporte e Manutenção de Computadores",
+      "horas": 20,
+      "indicadores": {
+        "1": "Cumpre as atividades previstas no plano de ação, conforme desafio identificado no tema gerador.",
+        "2": "Apresenta resultados ou soluções de acordo com as problemáticas do tema gerador e objetivos do PI.",
+        "3": "Mobiliza as marcas formativas na proposição de estratégias e soluções de acordo com o contexto e os desafios apresentados."
+      }
+    },
+    "UC05": {
+      "nome": "Planejar e executar a instalação de redes locais de computadores",
+      "horas": 96,
+      "indicadores": {
+        "1": "Planeja redes locais conforme as condições do ambiente.",
+        "2": "Interpreta requisitos pré-estabelecidos de acordo com projetos de rede.",
+        "3": "Instala fisicamente redes locais de acordo com as normas e os padrões dos fabricantes.",
+        "4": "Configura equipamentos de redes locais de computadores, de acordo com projeto ou documentação pré-definida.",
+        "5": "Testa e realiza correções no funcionamento dos equipamentos de redes locais utilizando ferramentas de diagnóstico de redes específicas conforme recomendação técnica.",
+        "6": "Instala e configura as ferramentas de monitoramento de redes conforme as especificações dos fabricantes."
+      },
+      "orientacoes": "Sugere-se a realização de um debate entre os alunos, para que decidam qual o melhor planejamento para uma rede de computadores, abordando as diversas topologias e modelos de redes que podem ser utilizadas num projeto. O docente pode solicitar aos alunos que realizem uma pesquisa sobre os tipos de cabos e normas técnicas para instalação. Os alunos podem trabalhar em equipes para configurar uma rede utilizando o protocolo TCP/IP, abordando a segurança da informação. O trabalho deve acontecer em laboratório de informática ou de redes com um rack móvel e demais equipamentos de redes. Sugere-se que o docente convide um especialista para a formação de uma mesa redonda com os alunos, onde seja exposta sua experiência profissional e indicado os rumos do mercado de serviços em redes de computadores."
+    },
+    "UC06": {
+      "nome": "Planejar e executar a manutenção de redes locais de computadores",
+      "horas": 96,
+      "indicadores": {
+        "1": "Realiza diagnóstico de funcionalidade da rede local conforme recomendações técnicas de software de monitoramento.",
+        "2": "Substitui os componentes de rede local, conforme o diagnóstico realizado e as recomendações técnicas dos fabricantes.",
+        "3": "Repara cabeamento de redes locais conforme as recomendações técnicas dos fabricantes.",
+        "4": "Testa e realiza correções na rede local de computadores para assegurar seu funcionamento."
+      },
+      "orientacoes": "Sugere-se que o docente utilize um estudo de situação-problema, envolvendo a segurança da informação relacionada com perdas financeiras de uma empresa que utiliza redes de computadores. A partir de pesquisas realizadas em equipe, o docente propõe que os alunos apresentem ao grupo soluções para mitigar invasões e perdas de informações dentro de uma rede, relacionando esses atos ilícitos cometidos por crackers com as leis de informática que existem. O trabalho deve acontecer, prioritariamente, em laboratório de informática ou de redes com um rack móvel e demais equipamentos de redes."
+    },
+    "UC07": {
+      "nome": "Planejar e executar a instalação, a configuração e o monitoramento de sistemas operacionais de redes locais (servidores)",
+      "horas": 96,
+      "indicadores": {
+        "1": "Elabora plano trabalho de instalação e configuração do equipamento de gerenciamento da rede local (servidor), conforme as necessidades do cliente e de acordo com as recomendações de fabricantes.",
+        "2": "Instala equipamento de gerenciamento da rede local (servidor) de acordo com as normas e procedimentos técnicos.",
+        "3": "Instala sistema operacional de rede local (servidor) de acordo com as normas e procedimentos técnicos.",
+        "4": "Configura os serviços de gerenciamento da rede local (servidor) de acordo com o planejamento e as recomendações de fabricantes.",
+        "5": "Realiza o monitoramento de redes com software de segurança e gera relatórios de atividades na rede conforme recomendações técnicas.",
+        "6": "Configura máquinas virtuais por meio de ferramentas de virtualização de acordo com as normas e procedimentos técnicos."
+      },
+      "orientacoes": "Sugere-se que os alunos trabalhem em grupo, para definir a melhor topologia de rede que pode ser implementada dentro de uma empresa, realizando a instalação de servidores proprietários e livres, configurando uma rede cliente/servidor. O docente pode propor uma pesquisa em grupo para saber quais as tecnologias emergentes na área de redes, além de verificar se elas podem ser implementadas dentro do projeto. O trabalho deve acontecer, prioritariamente, em laboratório de informática ou de redes com um rack móvel e demais equipamentos de redes. Por meio do software Virtual Box será possível criar máquinas virtuais (VMs), permitindo a instalação de diversos Sistemas Operacionais sem interferir no próprio Sistema Operacional do aluno."
+    },
+    "UC08": {
+      "nome": "Projeto Integrador Assistente de Operação de Redes de Computadores",
+      "horas": 20,
+      "indicadores": {
+        "1": "Cumpre as atividades previstas no plano de ação, conforme desafio identificado no tema gerador.",
+        "2": "Apresenta resultados ou soluções de acordo com as problemáticas do tema gerador e objetivos do PI.",
+        "3": "Mobiliza as marcas formativas na proposição de estratégias e soluções de acordo com o contexto e os desafios apresentados."
+      }
+    },
+    "UC09": {
+      "nome": "Desenvolver algoritmos",
+      "horas": 108,
+      "indicadores": {
+        "1": "Planeja o desenvolvimento de software de acordo com as características do projeto e regras de negócio.",
+        "2": "Desenvolve algoritmo de acordo com as melhores práticas de programação.",
+        "3": "Desenvolve algoritmos computacionais de acordo com as premissas da linguagem selecionada.",
+        "4": "Testa algoritmos computacionais de acordo com as orientações técnicas da linguagem selecionada.",
+        "5": "Valida a estrutura de dados conforme os resultados dos testes dos algoritmos."
+      },
+      "orientacoes": "Sugere-se que o docente possibilite um espaço de construção de conhecimentos e desenvolvimento de competências, no qual o aluno participe ativamente do processo, por meio de resolução de problemas, estudos de casos de sucesso e estudos de casos de aplicações da linguagem e metodologias de desenvolvimento de software, entre outras atividades propostas. Sugere-se que o docente convide um especialista para a formação de uma mesa redonda com os alunos, na qual seja exposta a experiência profissional do convidado e indicado os rumos do mercado de desenvolvimento de software. Sugere-se, também, fazer o uso do jogo Minecraft. Dentro do jogo existem “mundos” específicos prontos para trabalhar a parte de programação de computadores e o docente pode fazer uso destes recursos para que os alunos compreendam melhor os conceitos iniciais, de forma mais lúdica. Sugerese, ainda, usar as lições do “Hora do Código”, que visam fazer com que os alunos compreendam Lógica de Programação. As lições podem ser encontradas em: <https://education.minecraft.net/hour-ofcode-2020>. Acesso em: 10 mar. 2025."
+    },
+    "UC10": {
+      "nome": "Desenvolver banco de dados",
+      "horas": 72,
+      "indicadores": {
+        "1": "Constrói diagramas de dados aferindo a modelagem e estrutura do banco de dados, de acordo com as especificações técnicas.",
+        "2": "Realiza a instalação e configuração de sistema gerenciador de banco de dados (SGBD), de acordo com especificações técnicas.",
+        "3": "Elabora scripts SQL de construção, inserção e manipulação dos dados conforme especificação técnica da linguagem SQL.",
+        "4": "Realiza importação e exportação de dados, conforme regras do sistema gerenciador de banco de dados (SGBD).",
+        "5": "Planeja rotinas de backup e restore da base de dados, conforme especificações técnicas do sistema gerenciador de banco de dados (SGBD)."
+      },
+      "orientacoes": "Sugere-se que os conceitos sejam apresentados por meio de debates e análises. Também devem ser realizadas atividades de prática de manipulação de dados com o estudo dos conceitos de modelagem e gerenciamento de dados. É importante abordar a parte de administração de objetos de banco de dados com o MySQL Workbench e o PHPMyAdmin (para opção MySQL) e SQL SERVER MANAGEMENT STUDIO (SSMS) (para opção SQL Server), realizar inserts, updates e delete em objetos de banco de dados; utilizar DML e DDL na manipulação de dados em banco de dados; e criar e executar rotinas de importação de massas de dados."
+    },
+    "UC11": {
+      "nome": "Executar os processos de codificação, manutenção e documentação de aplicativos computacionais para desktop",
+      "horas": 84,
+      "indicadores": {
+        "1": "Configura o ambiente de desenvolvimento conforme as funcionalidades e características do aplicativo computacional para desktop.",
+        "2": "Desenvolve softwares de acordo com as melhores práticas da linguagem de programação selecionada.",
+        "3": "Elabora e testa código conforme as funcionalidades e características do aplicativo computacional para desktops.",
+        "4": "Realiza a depuração e a compilação do código desenvolvido de acordo com orientações técnicas da IDE utilizada.",
+        "5": "Utiliza comandos de integração dos objetos de bancos de dados com o código construído para desktop de acordo com premissas do sistema operacional (servidor) de rede.",
+        "6": "Elabora o manual de utilização do projeto de software desenvolvido conforme a orientação técnica."
+      },
+      "orientacoes": "Sugere-se adotar estratégias de simulação de situações oriundas do mercado vivenciadas pelo profissional de desenvolvimento de software. Neste sentido, recomenda-se que seja construído um software comercial desktop utilizando o paradigma de orientação a objetos com a construção de classes e métodos, interligando o software com o banco de dados para fazer a persistência dos dados. A inclusão do CRUD é essencial neste contexto. Sugere-se que o docente proponha visitas técnicas em organizações especializadas em desenvolvimento de software desktop."
+    },
+    "UC12": {
+      "nome": "Executar os processos de codificação, manutenção e documentação de aplicativos computacionais para internet",
+      "horas": 84,
+      "indicadores": {
+        "1": "Configura o ambiente de desenvolvimento conforme as funcionalidades e características do aplicativo computacional para web.",
+        "2": "Desenvolve softwares de acordo com as melhores práticas da linguagem de programação selecionada.",
+        "3": "Elabora e testa código conforme as funcionalidades e características do aplicativo computacional para web.",
+        "4": "Realiza a compilação e depuração do código desenvolvido de acordo com orientações técnicas da IDE utilizada.",
+        "5": "Utiliza comandos de integração dos objetos de bancos de dados com o código construído para web de acordo com premissas do sistema operacional (servidor) de rede.",
+        "6": "Elabora o manual do projeto de software desenvolvido conforme orientação técnica."
+      },
+      "orientacoes": "Sugere-se que o docente possibilite um espaço de construção de conhecimentos no qual o aluno participe ativamente do processo por meio de resolução de problemas, estudos de caso e estudos de aplicações da linguagem, entre outras atividades propostas que possibilitem a compreensão da importância das metodologias para desenvolvimento de softwares. Neste sentido, também sugerimos que seja desenvolvido um e-commerce utilizando o paradigma de orientação a objetos com a elaboração de classes e métodos interligando o software com o banco de dados para fazer a persistência dos dados. Sugere-se que o docente proponha visitas técnicas em organizações especializadas em desenvolvimento de software web."
+    },
+    "UC13": {
+      "nome": "Executar os processos de codificação, manutenção e documentação de aplicativos computacionais para mobile",
+      "horas": 84,
+      "indicadores": {
+        "1": "Configura o ambiente de desenvolvimento conforme as funcionalidades e características do aplicativo computacional para mobile.",
+        "2": "Desenvolve softwares de acordo com as melhores práticas da linguagem de programação selecionada.",
+        "3": "Elabora e testa código conforme as funcionalidades e características do aplicativo computacional para dispositivos móveis.",
+        "4": "Realiza a depuração e compilação do código desenvolvido de acordo com orientações técnicas da IDE utilizada.",
+        "5": "Utiliza comandos de integração dos objetos de bancos de dados com o código construído para mobile de acordo com premissas do sistema operacional (servidor) de rede.",
+        "6": "Elabora o manual de utilização do projeto de software desenvolvido conforme a orientação técnica."
+      },
+      "orientacoes": "Sugere-se que o docente possibilite um espaço de construção de conhecimentos, no qual o aluno participe ativamente do processo por meio de resolução de problemas, estudos de caso e estudos de aplicações da linguagem, entre outras atividades propostas que possibilitem a compreensão da importância das metodologias para desenvolvimento de softwares mobile. Neste sentido, também sugerimos que seja desenvolvido uma extensão responsiva para dispositivos móveis utilizando o paradigma de orientação a objetos com a elaboração de classes e métodos, interligando o software com o banco de dados para fazer a persistência dos dados. Além disso, sugere-se que o docente incentive o uso de frameworks e ferramentas modernas para o desenvolvimento mobile, como o Flutter, o React Native ou o Android Studio (Kotlin/Java), conforme o contexto e interesse da turma. Sugere-se que o docente proponha visitas técnicas em organizações especializadas em desenvolvimento de software mobile. O trabalho deve acontecer, prioritariamente, em laboratório de informática com os emuladores e simuladores."
+    },
+    "UC14": {
+      "nome": "Elaborar design de interação para aplicações web",
+      "horas": 60,
+      "indicadores": {
+        "1": "Desenvolve wireframe e mapa do site de acordo com os princípios de arquitetura da informação.",
+        "2": "Utiliza os principais formatos, resoluções e modos de cor conforme os critérios de publicação de imagens na web.",
+        "3": "Realiza as operações de ajuste, recorte e retoque em imagens digitais de acordo com os requisitos de acessibilidade e usabilidade dos sites web.",
+        "4": "Realiza otimização dos sites web conforme os requisitos de exportação de imagens.",
+        "5": "Desenvolve leiaute de sites de acordo com os padrões de arquivos para internet e os requisitos de acessibilidade e usabilidade dos sites web."
+      },
+      "orientacoes": "Sugere-se a experimentação das diversas formas de utilização das ferramentas de seleção e refinamento, camadas, máscaras, pincéis, grids e opções de alinhamento, por meio de projetos que contemplem os padrões de comunicação visual para web, como a criação de leiaute de aplicativos e sites, entre outros. Sugere-se, também, fazer o uso de alguns aplicativos gratuitos que podem auxiliar os alunos durante o aprendizado de manipulação de imagens. São eles: - Figma Inskscape GIMP"
+    },
+    "UC15": {
+      "nome": "Desenvolver e organizar elementos estruturais de sites",
+      "horas": 96,
+      "indicadores": {
+        "1": "Desenvolve aplicação WEB utilizando técnicas de marcação (html) conforme requisitos de boas práticas da W3C.",
+        "2": "Instala e utiliza ferramentas de gerenciamento de conteúdo – Content Management System (CMS) nos servidores web de acordo com as recomendações técnicas de customização de websites.",
+        "3": "Customiza sites utilizando ferramentas CMS de acordo com as necessidades do projeto.",
+        "4": "Codifica scripts organizando os elementos estruturais de site de acordo com orientações técnicas da W3C.",
+        "5": "Cria sites conforme os padrões de usabilidade, acessibilidade, responsividade e arquitetura da informação.",
+        "6": "Utiliza frameworks para construção do site responsivo conforme orientações técnicas do framework utilizado.",
+        "7": "Utiliza ferramentas para publicar website em servidores locais e remotos conforme orientações técnicas.",
+        "8": "Elabora o manual de utilização do projeto de software web desenvolvido conforme a orientação técnica."
+      },
+      "orientacoes": "Sugere-se que as aulas sejam desenvolvidas a partir de situações reais, como forma de consolidar a prática formativa, além de estimular o aprender fazendo por meio de atividades práticas que utilizem uma linguagem que faça parte do contexto do mercado de trabalho e aproxime o conteúdo do curso à realidade. Orienta-se que o docente contextualize a temática por meio da navegação em sites que atendam aos padrões de usabilidade e navegabilidade, com os quais os alunos possam entrar em contato e aplicar os conceitos no website que desejam desenvolver com o uso de HTML e folha de estilos, possibilitando a compreensão do objetivo de cada uma dessas linguagens e as conexões entre elas. Sugere-se, também, fazer o uso de algumas plataformas online que podem auxiliar os alunos durante o aprendizado de HTML e CSS. São eles: - Learn HTML CSS - W3Schools"
+    },
+    "UC16": {
+      "nome": "Projeto Integrador Assistente de Desenvolvimento de Aplicativos Computacionais",
+      "horas": 32,
+      "indicadores": {
+        "1": "Cumpre as atividades previstas no plano de ação, conforme desafio identificado no tema gerador.",
+        "2": "Apresenta resultados ou soluções de acordo com as problemáticas do tema gerador e objetivos do PI.",
+        "3": "Mobiliza as marcas formativas na proposição de estratégias e soluções de acordo com o contexto e os desafios apresentados."
+      }
+    }
+  }
+}

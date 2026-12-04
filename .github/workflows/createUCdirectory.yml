@@ -1,4 +1,9 @@
-name: Criar pasta de tarefa
+name: Criar tarefa
+
+# Cria UCxx/Tarefa-xx e, com o Tema preenchido, pede ao GitHub Copilot CLI que escreva o README.
+# Arquivos usados pelo workflow (modelo, ementa, script e instruções): .github/criar-tarefa/
+# Passo a passo do que este workflow faz: .github/criar-tarefa/PROCESSOS-WORKFLOW.md
+# Configuração (token do Copilot e variáveis): .github/criar-tarefa/LEIAME.md
 
 on:
   workflow_dispatch:
@@ -28,47 +33,93 @@ on:
         description: "Número da tarefa (ex.: 03)"
         type: string
         required: true
+      Tema:
+        description: "Tema da tarefa (ex.: Redefinição de senha do Windows com Hiren's BootCD PE). Deixe vazio para criar só o modelo."
+        type: string
+        required: false
+      Instrucoes:
+        description: "O que os alunos devem fazer: ambiente, ferramentas, etapas, regras e forma de entrega"
+        type: string
+        required: false
+      Referencias:
+        description: "Links de fontes/documentos de apoio separados por espaço (opcional, até 3)"
+        type: string
+        required: false
+      Usar_Copilot:
+        description: "Preencher o README com o GitHub Copilot CLI"
+        type: boolean
+        default: true
+      Conta_Copilot:
+        description: "De quem é o token do Copilot a usar (os créditos gastos saem da cota dessa pessoa)"
+        type: choice
+        default: Helvecio
+        # Para acrescentar uma pessoa: escreva o nome dela abaixo (sem acento nem espaço) e crie o secret
+        # COPILOT_TOKEN_<NOME> com o token dela, em Settings > Secrets and variables > Actions.
+        # Ex.: "Maria" usa o secret COPILOT_TOKEN_MARIA. O valor do token NUNCA vai neste arquivo.
+        options:
+          - Helvecio
+          - Antonio
 
 permissions:
   contents: write
 
+concurrency:
+  group: criar-tarefa-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   criar-tarefa:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
       - name: Baixar o repositório
         uses: actions/checkout@v6
 
-      - name: Copiar o modelo e publicar a tarefa
-        shell: bash
+      - name: Preparar o Node.js
+        if: ${{ inputs.Usar_Copilot && inputs.Tema != '' }}
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Instalar o GitHub Copilot CLI
+        if: ${{ inputs.Usar_Copilot && inputs.Tema != '' }}
+        env:
+          # Versão do pacote @github/copilot (variável opcional do repositório; padrão: a mais recente).
+          VERSAO: ${{ vars.COPILOT_CLI_VERSAO || 'latest' }}
+        run: |
+          npm install --global "@github/copilot@${VERSAO}"
+          copilot --version
+
+      - name: Criar a pasta e preencher o README com o Copilot
+        id: gerar
         env:
           UC: ${{ inputs.UC }}
           NUMERO: ${{ inputs.Numero }}
+          TEMA: ${{ inputs.Tema }}
+          INSTRUCOES: ${{ inputs.Instrucoes }}
+          REFERENCIAS: ${{ inputs.Referencias }}
+          USAR_COPILOT: ${{ inputs.Usar_Copilot }}
+          # Token pessoal (fine-grained, permissão "Copilot Requests") da pessoa escolhida no formulário,
+          # lido do secret COPILOT_TOKEN_<NOME>. Só esse token é entregue ao Copilot; se o secret não
+          # existir, a tarefa sai só com o modelo. O GITHUB_TOKEN do workflow NÃO dá acesso ao Copilot.
+          COPILOT_CONTA: ${{ inputs.Conta_Copilot }}
+          COPILOT_GITHUB_TOKEN: ${{ secrets[format('COPILOT_TOKEN_{0}', inputs.Conta_Copilot)] }}
+          # Variáveis opcionais (Settings > Secrets and variables > Actions > Variables).
+          COPILOT_MODELOS: ${{ vars.COPILOT_MODELOS }}
+          COPILOT_TENTATIVAS: ${{ vars.COPILOT_TENTATIVAS }}
+          COPILOT_FERRAMENTAS: ${{ vars.COPILOT_FERRAMENTAS }}
+        run: python3 .github/criar-tarefa/gerar_tarefa.py
+
+      - name: Publicar a tarefa
+        shell: bash
+        env:
+          DESTINO: ${{ steps.gerar.outputs.destino }}
+          MENSAGEM: ${{ steps.gerar.outputs.mensagem }}
         run: |
-          if [[ ! "$NUMERO" =~ ^[0-9]{2}$ || "$NUMERO" == "00" ]]; then
-            echo "Informe um número de 01 a 99, usando dois dígitos."
-            exit 1
-          fi
-
-          destino="$UC/Tarefa-$NUMERO"
-
-          if [[ -e "$destino" ]]; then
-            echo "A pasta $destino já existe."
-            exit 1
-          fi
-
-          mkdir -p -- "$UC"
-          cp -r -- Configuracoes/Modelo-Tarefa "$destino"
-          mv $destino/MODELO-README.md $destino/README.md
-          
-          sed -i \
-          -e "s/{{ UC }}/$UC/g" \
-          -e "s/{{ NUMERO }}/$NUMERO/g" \
-          "$destino/README.md"
-
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- "$destino"
-          git commit -m "Criada a tarefa $NUMERO na $UC"
-          git push
+          git add -- "$DESTINO"
+          git commit -m "$MENSAGEM"
+          git pull --rebase --quiet origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
