@@ -1,0 +1,7 @@
+#!/bin/bash 
+
+ls -l ${pwd} | grep UC{01-16}
+
+for path in "$PWD"/UC{01..16}*; do
+	[ -e "$path" ] && ls -ld -- "$path"
+done

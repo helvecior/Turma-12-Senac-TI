@@ -23,8 +23,9 @@ jobs:
        uses: actions/checkout@v6 
        
       -name: Ler a pasta principal 
-       uses: 
-
+       run: 
+        ls -l ${pwd} | grep UC{01-16}
+        
       -name: 
        uses:  
 
