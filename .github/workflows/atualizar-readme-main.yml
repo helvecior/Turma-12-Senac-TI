@@ -24,7 +24,9 @@ jobs:
        
       -name: Ler a pasta principal 
        run: 
-        ls -l ${pwd} | grep UC{01-16}
+        for pasta in "$PWD"/UC{01..16}; do
+	        [ -d "$pasta" ] && echo "${pasta: -4}"
+        done
         
       -name: 
        uses:  

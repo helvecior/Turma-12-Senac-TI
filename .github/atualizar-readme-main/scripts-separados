@@ -5,3 +5,18 @@ ls -l ${pwd} | grep UC{01-16}
 for path in "$PWD"/UC{01..16}*; do
 	[ -e "$path" ] && ls -ld -- "$path"
 done
+
+for pasta in "$PWD"/UC{01..16} ; 
+	do [ -d "$pasta" ] && ls -ld "$pasta" && tail -c5 ;
+done
+
+for pasta in "$PWD"/UC{01..16}; do
+	[ -d "$pasta" ] && echo "${pasta: -4}"
+done
+
+
+
+
+while pasta in [ -e "$PWD"/UC{01..16}]; do 
+	echo "A pasta {$pasta: -4} já existe"
+done
