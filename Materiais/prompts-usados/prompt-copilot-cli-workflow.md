@@ -178,3 +178,9 @@ Você acha que importa muito qual a maneira que os arquivos novos foram parar na
 Eu quero que você refaça o processo de juntar os arquivos na main de uma maneira que não se perca o registro do historico dos commits. Lembre-se de quais arquivos devem ir e quais não devem. Eu quero a história detalhada ao passar os arquivos para a main, por isso estou pedindo para refazer...
 
 > **Resultado:** a história da branch a partir do ponto de separação (`7ba1a26`) foi copiada com `git filter-branch`, mantendo em cada commit só as mudanças em `.github/`, `Materiais/`, `README.md` e `Configuracoes/`. Commits que só mexiam em pastas de UC e o arquivo `workflow-readme-ia-v3.zip` ficaram de fora, e sobraram 14 commits com autores, datas e mensagens originais. Por escolha do Helvecio, a `main` voltou ao commit `12d27f2` e recebeu esses commits por um merge (`b684bb9`), com push forçado; os commits únicos `c301b91` e `4741e4e` saíram do histórico. O conteúdo final da `main` ficou idêntico ao anterior.
+
+## 21. Renomear o arquivo do workflow
+
+pode renomear o arquivo do workflow agora que está tudo pronto.
+
+> **Resultado:** `.github/workflows/createUCdirectory.yml` passou a se chamar `.github/workflows/criar-tarefa.yml`. O link direto do workflow, o LEIAME, o PROCESSOS-WORKFLOW e o script foram atualizados; as citações antigas nos arquivos de prompts foram mantidas como registro.

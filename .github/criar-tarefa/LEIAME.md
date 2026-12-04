@@ -1,6 +1,6 @@
 # Preenchimento do README das tarefas com o GitHub Copilot CLI
 
-O workflow **Criar tarefa** (`.github/workflows/createUCdirectory.yml`) cria `UCxx/Tarefa-xx/` com `Materiais/`, `Entregas/` e um `README.md` baseado em [`MODELO-README.md`](./MODELO-README.md). Todos os arquivos que ele usa ficam nesta pasta, `.github/criar-tarefa/`. Quando o campo **Tema** é preenchido, o workflow instala o **GitHub Copilot CLI** no runner e pede a ele que edite o README da nova tarefa, preenchendo o modelo com a atividade descrita.
+O workflow **Criar tarefa** (`.github/workflows/criar-tarefa.yml`) cria `UCxx/Tarefa-xx/` com `Materiais/`, `Entregas/` e um `README.md` baseado em [`MODELO-README.md`](./MODELO-README.md). Todos os arquivos que ele usa ficam nesta pasta, `.github/criar-tarefa/`. Quando o campo **Tema** é preenchido, o workflow instala o **GitHub Copilot CLI** no runner e pede a ele que edite o README da nova tarefa, preenchendo o modelo com a atividade descrita.
 
 Esta versão substitui a anterior, que chamava APIs de IA (GitHub Models, Gemini, OpenAI) com chaves próprias. Agora não há chave de API de nenhum serviço: o Copilot usa a **assinatura do Copilot da sua conta do GitHub**.
 
@@ -60,7 +60,7 @@ Os nomes de modelo aceitos mudam com o tempo e dependem do seu plano. Para consu
 
 São duas mudanças, e nenhuma delas mexe no script:
 
-1. **O nome, no formulário.** Em `.github/workflows/createUCdirectory.yml`, no campo `Conta_Copilot`, acrescente o nome na lista `options`. Use só letras sem acento, números e `_`, sem espaços (ex.: `Maria`, `Maria_Silva`). Para mudar quem vem marcado por padrão, troque o `default`.
+1. **O nome, no formulário.** Em `.github/workflows/criar-tarefa.yml`, no campo `Conta_Copilot`, acrescente o nome na lista `options`. Use só letras sem acento, números e `_`, sem espaços (ex.: `Maria`, `Maria_Silva`). Para mudar quem vem marcado por padrão, troque o `default`.
 
    ```yaml
          Conta_Copilot:
@@ -87,7 +87,7 @@ Use o workflow **Criar tarefa** sempre que a turma precisar de uma nova tarefa. 
 ### 1. Abrir o formulário
 
 1. Abra a aba **Actions** no topo do repositório.
-2. Na barra lateral esquerda, selecione **Criar tarefa**. Você também pode [abrir o workflow diretamente](https://github.com/helvecior/Turma-12-Senac-TI/actions/workflows/createUCdirectory.yml).
+2. Na barra lateral esquerda, selecione **Criar tarefa**. Você também pode [abrir o workflow diretamente](https://github.com/helvecior/Turma-12-Senac-TI/actions/workflows/criar-tarefa.yml).
 3. Acima da lista de execuções, clique em **Run workflow** (Executar fluxo de trabalho). Esse primeiro clique abre o formulário.
 
 ### 2. Preencher o formulário
@@ -154,7 +154,7 @@ Fora o arquivo do workflow, que o GitHub exige em `.github/workflows/`, tudo fic
 
 | Arquivo | Para que serve | Quando editar |
 | --- | --- | --- |
-| `.github/workflows/createUCdirectory.yml` | Formulário, instalação do Copilot CLI, execução do script e publicação | Para mudar campos do formulário ou etapas |
+| `.github/workflows/criar-tarefa.yml` | Formulário, instalação do Copilot CLI, execução do script e publicação | Para mudar campos do formulário ou etapas |
 | `MODELO-README.md` | Estrutura do README de cada tarefa | Para mudar seções ou textos fixos. O script lê os títulos daqui, não é preciso mexer no Python. |
 | `ementa.json` | Nome, horas, indicadores e orientações das 16 UCs, extraídos do Plano de Curso (`Materiais/Arquivos do Curso/`) | Quando o Plano de Curso mudar |
 | `instrucoes-copilot.md` | Regras de operação e de redação dadas ao Copilot | Para ajustar estilo, nível de detalhe ou regras pedagógicas |

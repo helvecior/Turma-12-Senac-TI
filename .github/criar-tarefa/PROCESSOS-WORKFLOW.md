@@ -1,6 +1,6 @@
 # Processos do workflow "Criar tarefa"
 
-Este documento explica, etapa por etapa, o que acontece quando alguém executa o workflow **Criar tarefa** (`.github/workflows/createUCdirectory.yml`). Os arquivos que ele usa ficam todos nesta pasta, `.github/criar-tarefa/`. Para configurar o token e as variáveis, veja o [LEIAME.md](./LEIAME.md).
+Este documento explica, etapa por etapa, o que acontece quando alguém executa o workflow **Criar tarefa** (`.github/workflows/criar-tarefa.yml`). Os arquivos que ele usa ficam todos nesta pasta, `.github/criar-tarefa/`. Para configurar o token e as variáveis, veja o [LEIAME.md](./LEIAME.md).
 
 ## Visão geral
 

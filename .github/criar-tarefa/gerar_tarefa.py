@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cria a pasta de uma tarefa e pede ao GitHub Copilot CLI que preencha o README a partir do modelo.
 
-Executado pelo workflow "Criar tarefa" (.github/workflows/createUCdirectory.yml). Usa apenas a biblioteca
+Executado pelo workflow "Criar tarefa" (.github/workflows/criar-tarefa.yml). Usa apenas a biblioteca
 padrão do Python 3; o Copilot CLI (comando `copilot`) é instalado pelo próprio workflow.
 Variáveis de ambiente:
 
