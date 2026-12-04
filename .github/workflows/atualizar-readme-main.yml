@@ -1,0 +1,35 @@
+name: Atualizar readme main
+
+# Esse workflow atualizará os seguintes dados do README principal:
+# Quantidade de tarefas em cada UC
+# Quais UC's existem na pasta principal
+# Anexar o link que redireciona para o UC caso ela exista
+
+# Controls when the workflow will run
+on:
+  # Triggers the workflow on push or pull request events but only for the "main" branch
+  push
+  
+ 
+permissions: 
+  contents: write 
+
+jobs:
+  atualizar-readme-main:
+    runs-on: ubuntu-latest
+
+    steps:
+      -name: Baixar o repositório
+       uses: actions/checkout@v6 
+       
+      -name: Ler a pasta principal 
+       uses: 
+
+      -name: 
+       uses:  
+
+      -name: 
+       uses:  
+
+      -name: 
+       uses:  
