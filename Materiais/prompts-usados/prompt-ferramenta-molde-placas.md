@@ -9,7 +9,7 @@ Abaixo de cada pedido há um resumo do que foi feito.
 
 ## Parte 1: chat no Claude (claude.ai)
 
-Os pedidos 1 a 8 não estão copiados palavra por palavra: o resumo vem da seção “Histórico resumido dos pedidos” do `HANDOFF.md`, escrito no fim desse chat. O briefing completo foi guardado no commit `5c9bfc8`, em `Ferramentas/molde-placas-handoff/HANDOFF.md`.
+Os pedidos 1 a 8 não estão copiados palavra por palavra: o resumo vem da seção “Histórico resumido dos pedidos” do `HANDOFF.md`, escrito no fim desse chat. O briefing completo foi guardado no commit `633fdab`, em `Ferramentas/molde-placas-handoff/HANDOFF.md`.
 
 ### 1. Moldes de SAÍDA e ENTRADA
 
@@ -78,13 +78,13 @@ Leia o HANDOFF.md presente no caminho ferramentas/molde-placas-handoff e constru
 > - tudo o que o protótipo tinha (mesmo tamanho de letra, aviso de leitura, aviso de miolo solto, pontilhado, salvar padrão), mais exportar e importar a configuração em JSON;
 > - 17 testes em Node, README para os alunos, licenças das fontes (todas OFL-1.1) e o workflow `.github/workflows/publicar-ferramentas.yml`, que testa e publica a ferramenta no GitHub Pages.
 >
-> Verificação: os testes passaram; no PDF gerado pelo navegador, o molde de 7 × 7 cm mediu 70,02 mm e a régua mediu 5 cm; com a configuração de 9 × 7,1 cm, a letra ficou com os mesmos 11,6 mm do protótipo. A Allerta Stencil aparece como “Estêncil clássica”, porque “Allerta” é um nome reservado pela licença. Commit `c927c38` (depois do rebase do pedido 10).
+> Verificação: os testes passaram; no PDF gerado pelo navegador, o molde de 7 × 7 cm mediu 70,02 mm e a régua mediu 5 cm; com a configuração de 9 × 7,1 cm, a letra ficou com os mesmos 11,6 mm do protótipo. A Allerta Stencil aparece como “Estêncil clássica”, porque “Allerta” é um nome reservado pela licença. Na `main`, commit `7dd2b48`.
 
 ### 10. Rebase da branch e para que serve o GitHub Pages
 
 pode fazer o rebase da branch, você já testou tudo e deu certo né , já configurei a pages, mas não entendi para que isso é necessário...
 
-> **Resultado:** a `main` tinha os mesmos 4 commits que a branch, com outros identificadores e conteúdo idêntico. O rebase sobre a `main` descartou esses 4 e deixou só os 2 commits da ferramenta (`5c9bfc8` e `c927c38`). Os arquivos da ferramenta não mudaram e os testes continuaram passando. A branch foi enviada com `--force-with-lease`, que só substitui a versão remota se ninguém tiver enviado nada novo nela.
+> **Resultado:** a `main` tinha os mesmos 4 commits que a branch, com outros identificadores e conteúdo idêntico. O rebase sobre a `main` descartou esses 4 e deixou só os 2 commits da ferramenta. Depois, o Helvecio fez o merge na `main` com “rebase and merge”, e os dois commits entraram como `633fdab` e `7dd2b48`. Os arquivos da ferramenta não mudaram e os testes continuaram passando. A branch foi enviada com `--force-with-lease`, que só substitui a versão remota se ninguém tiver enviado nada novo nela.
 >
 > **Resposta:** foi testado tudo o que dá para testar no ambiente do Claude. Ficaram faltando a impressão em papel, o Firefox e o Safari, e a primeira execução do workflow, que só acontece depois do merge na `main`. Sobre o Pages: o GitHub guarda os arquivos, mas não abre o `index.html` como site. O GitHub Pages transforma os arquivos em um site com endereço próprio, e assim os alunos só abrem o link. A opção **Source: GitHub Actions** faz o Pages aceitar o que o workflow publica. O workflow roda os testes e publica só a pasta da ferramenta.
 
@@ -94,6 +94,6 @@ a pasta modelo-handoffs ainda é necessária ?
 
 Atualize a pasta prompts-usados como os chats usados para a criação dessa feature.
 
-> **Resposta:** a ferramenta não depende de `Ferramentas/molde-placas-handoff/`. Nenhum arquivo é lido de lá. O protótipo virou `js/layout.js` e os scripts, e os contornos das letras foram substituídos por `dados/glifos.js`, com resultado conferido como idêntico nas 8 letras antigas. O que a pasta ainda guarda é o histórico: o briefing e os PDFs de exemplo. Ela pode ser apagada sem perda, porque continua no histórico do Git (commit `5c9bfc8`).
+> **Resposta:** a ferramenta não depende de `Ferramentas/molde-placas-handoff/`. Nenhum arquivo é lido de lá. O protótipo virou `js/layout.js` e os scripts, e os contornos das letras foram substituídos por `dados/glifos.js`, com resultado conferido como idêntico nas 8 letras antigas. O que a pasta ainda guarda é o histórico: o briefing e os PDFs de exemplo. Ela pode ser apagada sem perda, porque continua no histórico do Git (commit `633fdab`).
 >
 > **Resultado:** este arquivo.
