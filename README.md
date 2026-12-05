@@ -17,7 +17,7 @@ git remote -v
 Descrição: Este acervo reúne os enunciados, os modelos e os materiais de estudo da Turma 12 de Técnico em Informática do Senac. Escolha a unidade curricular na tabela para abrir o índice de tarefas.
 
 <!-- atualizar-readme:materiais:inicio -->
-**Materiais da turma** · [UC01](./UC01/README.md) · [UC02](./UC02/README.md) · [UC03](./UC03/README.md) · [UC04](./UC04/README.md)
+**Materiais da turma** · [UC01 — 23 atividades](./UC01/README.md) · [UC02 — 14 atividades](./UC02/README.md) · [UC03 — 13 atividades](./UC03/README.md) · [UC04 — 2 atividades](./UC04/README.md)
 <!-- atualizar-readme:materiais:fim -->
 
 [Unidades curriculares](#unidades-curriculares) · [Avisos e links importantes](#avisos-e-links-importantes) · [Recurso didático complementar](#recurso-didático-complementar) · [Guia de Git e GitHub](#guia-de-git-e-github) · [AVA da turma](https://ava.mg.senac.br/edu/course/view.php?id=18936)
@@ -35,24 +35,24 @@ Se a própria **entrega** estiver no GitHub, registre o link em `Entregas/`, jun
 ## Unidades curriculares
 
 <!-- atualizar-readme:unidades:inicio -->
-| Pasta | Título da unidade curricular |
-| --- | --- |
-| [UC01](./UC01/) | Planejar e executar a montagem de computadores |
-| [UC02](./UC02/) | Planejar e executar a instalação de hardware e software para computadores |
-| [UC03](./UC03/) | Planejar e executar a manutenção de computadores |
-| [UC04](./UC04/) | Projeto Integrador Assistente de Suporte em Manutenção de Computadores |
-| UC05 | Planejar e executar a instalação de redes locais de computadores |
-| UC06 | Planejar e executar a manutenção de redes locais de computadores |
-| UC07 | Planejar e executar a instalação, a configuração e o monitoramento de sistemas operacionais de redes locais (servidores) |
-| UC08 | Projeto Integrador Assistente de Operação de Redes de Computadores |
-| UC09 | Desenvolver algoritmos |
-| UC10 | Desenvolver banco de dados |
-| UC11 | Executar os processos de codificação, manutenção e documentação de aplicativos computacionais para desktop |
-| UC12 | Executar os processos de codificação, manutenção e documentação de aplicativos computacionais para internet |
-| UC13 | Executar os processos de codificação, manutenção e documentação de aplicativos computacionais para mobile |
-| UC14 | Elaborar design de interação para aplicações web |
-| UC15 | Desenvolver e organizar elementos estruturais de sites |
-| UC16 | Projeto Integrador Assistente de Desenvolvimento de Aplicativos Computacionais |
+| Pasta | Título da unidade curricular | Atividades |
+| --- | --- | --- |
+| [UC01](./UC01/README.md) | Planejar e executar a montagem de computadores | 20 tarefas · 2 avaliações · 1 revisão |
+| [UC02](./UC02/README.md) | Planejar e executar a instalação de hardware e software para computadores | 12 tarefas · 2 avaliações |
+| [UC03](./UC03/README.md) | Planejar e executar a manutenção de computadores | 12 tarefas · 1 atividade |
+| [UC04](./UC04/README.md) | Projeto Integrador Assistente de Suporte e Manutenção de Computadores | 2 atividades |
+| UC05 | Planejar e executar a instalação de redes locais de computadores | — |
+| UC06 | Planejar e executar a manutenção de redes locais de computadores | — |
+| UC07 | Planejar e executar a instalação, a configuração e o monitoramento de sistemas operacionais de redes locais (servidores) | — |
+| UC08 | Projeto Integrador Assistente de Operação de Redes de Computadores | — |
+| UC09 | Desenvolver algoritmos | — |
+| UC10 | Desenvolver banco de dados | — |
+| UC11 | Executar os processos de codificação, manutenção e documentação de aplicativos computacionais para desktop | — |
+| UC12 | Executar os processos de codificação, manutenção e documentação de aplicativos computacionais para internet | — |
+| UC13 | Executar os processos de codificação, manutenção e documentação de aplicativos computacionais para mobile | — |
+| UC14 | Elaborar design de interação para aplicações web | — |
+| UC15 | Desenvolver e organizar elementos estruturais de sites | — |
+| UC16 | Projeto Integrador Assistente de Desenvolvimento de Aplicativos Computacionais | — |
 <!-- atualizar-readme:unidades:fim -->
 
 ## Avisos e links importantes
