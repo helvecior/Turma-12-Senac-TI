@@ -1,0 +1,9 @@
+{
+  "name": "molde-placas",
+  "private": true,
+  "description": "Gerador de moldes de placas (SAÍDA, ENTRADA e outros) para imprimir em A4.",
+  "scripts": {
+    "test": "node --test testes/*.test.js",
+    "svg": "node scripts/gerar-svg.js"
+  }
+}

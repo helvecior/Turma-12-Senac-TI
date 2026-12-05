@@ -1,0 +1,72 @@
+name: Publicar ferramentas
+
+# Testa e publica o gerador de moldes (Ferramentas/molde-placas) no GitHub Pages.
+# Ativação, uma vez: Settings → Pages → Build and deployment → Source: GitHub Actions.
+# Endereço: https://helvecior.github.io/Turma-12-Senac-TI/molde-placas/
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Ferramentas/molde-placas/**'
+      - '.github/workflows/publicar-ferramentas.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+      - name: Instalar o Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rodar os testes
+        working-directory: Ferramentas/molde-placas
+        run: npm test
+
+  publicar:
+    needs: testar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}molde-placas/
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+      - name: Montar o site
+        run: |
+          mkdir -p _site/molde-placas
+          cd Ferramentas/molde-placas
+          cp -r index.html estilo.css README.md js dados fontes ../../_site/molde-placas/
+          cd ../..
+          touch _site/.nojekyll
+          cat > _site/index.html <<'HTML'
+          <!DOCTYPE html>
+          <html lang="pt-BR">
+          <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Ferramentas da Turma 12</title></head>
+          <body style="font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem">
+          <h1>Ferramentas da Turma 12 · Técnico em Informática</h1>
+          <ul><li><a href="molde-placas/">Gerador de moldes de placas (SAÍDA, ENTRADA e outros)</a></li></ul>
+          </body></html>
+          HTML
+      - name: Configurar o Pages
+        uses: actions/configure-pages@v5
+      - name: Enviar o site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Publicar
+        id: publicacao
+        uses: actions/deploy-pages@v4
