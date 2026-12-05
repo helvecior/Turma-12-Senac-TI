@@ -24,7 +24,7 @@ Descrição: Este acervo reúne os enunciados, os modelos e os materiais de estu
 
 ## Organização do repositório
 
-O curso tem 16 unidades. As UCs com pasta publicada têm um link no índice. O [repositório da turma](https://github.com/helvecior/Turma-12-Senac-TI) também pode ser consultado online. Cada unidade pode receber várias tarefas, e cada tarefa tem a mesma estrutura: um `README.md` com o roteiro e as pastas abaixo. O workflow **Criar tarefa** monta essa estrutura sozinho. Para usá-lo, veja o [guia do workflow](./.github/criar-tarefa/LEIAME.md#como-usar).
+O curso tem 16 unidades. As UCs com pasta publicada têm um link no índice. O [repositório da turma](https://github.com/helvecior/Turma-12-Senac-TI) também pode ser consultado online. Cada unidade pode receber várias tarefas, e cada tarefa tem a mesma estrutura: um `README.md` com o roteiro e as pastas abaixo. O workflow **Criar tarefa** monta essa estrutura sozinho. Para usá-lo, veja o [guia do workflow](./.github/criar-tarefa/LEIAME.md#como-usar). A lista de UCs e a contagem de atividades abaixo são atualizadas pelo workflow **Atualizar README principal** ([como funciona](./.github/atualizar-readme-main/LEIAME.md)).
 
 | Dentro de cada tarefa | O que guardar | Exemplo |
 | --- | --- | --- |
