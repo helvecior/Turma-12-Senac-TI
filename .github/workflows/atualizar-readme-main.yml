@@ -1,38 +1,69 @@
-name: Atualizar readme main
+name: Atualizar README principal
 
-# Esse workflow atualizará os seguintes dados do README principal:
-# Quantidade de tarefas em cada UC
-# Quais UC's existem na pasta principal
-# Anexar o link que redireciona para o UC caso ela exista
+# Esse workflow atualiza os seguintes dados do README principal:
+# - Quais UCs existem na pasta principal (UC01 a UC16)
+# - O link que leva a cada UC, quando a pasta dela existe
+# - A quantidade de atividades em cada UC (tarefas, avaliações, revisões...)
+# O trabalho é feito pelo script .github/atualizar-readme-main/atualizar_readme.py.
+# Explicação de cada parte: .github/atualizar-readme-main/LEIAME.md
 
-# Controls when the workflow will run
 on:
-  # Triggers the workflow on push or pull request events but only for the "main" branch
-  push
-  
- 
-permissions: 
-  contents: write 
+  # 1) Quando alguém envia (push) para a main uma mudança em pasta de UC, na ementa ou no próprio workflow.
+  push:
+    branches: [main]
+    paths:
+      - "UC*/**"
+      - ".github/criar-tarefa/ementa.json"
+      - ".github/atualizar-readme-main/**"
+      - ".github/workflows/atualizar-readme-main.yml"
+
+  # 2) Quando o workflow "Criar tarefa" termina na main. O push feito por um workflow com o
+  #    GITHUB_TOKEN não dispara outros workflows, por isso o gatilho "push" acima não vê a pasta nova.
+  workflow_run:
+    workflows: ["Criar tarefa"]
+    types: [completed]
+    branches: [main]
+
+  # 3) Manualmente, pelo botão "Run workflow" na aba Actions.
+  workflow_dispatch:
+
+permissions:
+  contents: write # necessário para fazer o commit do README
+
+# Duas execuções ao mesmo tempo poderiam tentar enviar o README juntas: a segunda espera a primeira.
+concurrency:
+  group: atualizar-readme-main
+  cancel-in-progress: false
 
 jobs:
   atualizar-readme-main:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Depois do "Criar tarefa", só roda se ele terminou com sucesso.
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
 
     steps:
-      -name: Baixar o repositório
-       uses: actions/checkout@v6 
-       
-      -name: Ler a pasta principal 
-       run: 
-        for pasta in "$PWD"/UC{01..16}; do
-	        [ -d "$pasta" ] && echo "${pasta: -4}"
-        done
-        
-      -name: 
-       uses:  
+      - name: Baixar o repositório
+        uses: actions/checkout@v6
+        with:
+          # No workflow_run, baixa a ponta da main, que já inclui a tarefa recém-criada.
+          ref: ${{ github.event_name == 'workflow_run' && github.event.repository.default_branch || github.ref }}
 
-      -name: 
-       uses:  
+      - name: Contar as atividades e atualizar o README
+        run: python3 .github/atualizar-readme-main/atualizar_readme.py
 
-      -name: 
-       uses:  
+      - name: Publicar o README, se mudou
+        shell: bash
+        env:
+          BRANCH: ${{ github.event_name == 'workflow_run' && github.event.repository.default_branch || github.ref_name }}
+        run: |
+          if git diff --quiet -- README.md; then
+            echo "Nada mudou no README.md: nenhum commit necessário."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "docs: atualiza a lista de UCs e a contagem de atividades no README principal"
+          git pull --rebase --quiet origin "$BRANCH"
+          git push origin "HEAD:$BRANCH"
