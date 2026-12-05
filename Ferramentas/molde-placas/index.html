@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gerador de moldes de placas</title>
+  <meta name="description" content="Monte moldes de placas (SAÍDA, ENTRADA e outros), veja a prévia e imprima em A4 no tamanho real.">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div>
+      <h1>Gerador de moldes de placas</h1>
+      <p>Ajuste o molde, confira a prévia e imprima em A4 a 100%. Depois recorte e use para riscar a placa no papelão.</p>
+    </div>
+    <div class="topo-acoes">
+      <button type="button" id="btn-imprimir" class="primario">Imprimir ou salvar PDF</button>
+    </div>
+  </header>
+
+  <main class="tela">
+    <section class="painel" aria-label="Configurações">
+
+      <details open>
+        <summary>Modelos</summary>
+        <div class="linha">
+          <label for="qtd">Quantidade de modelos</label>
+          <input type="number" id="qtd" min="1" max="100" step="1">
+          <button type="button" id="btn-add">Adicionar modelo</button>
+        </div>
+        <p class="dica">Cada linha é um molde. Mude o texto, o símbolo e a direção de cada um. “Cópias” repete o mesmo molde na folha.
+          No deslocamento horizontal, em “ambos os lados”, o valor positivo aproxima os símbolos do centro; nas outras posições, positivo vai para a direita. No vertical, positivo vai para baixo.</p>
+        <div class="tabela-rolagem">
+          <table id="tabela" class="tabela">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Prévia</th>
+                <th scope="col">Texto</th>
+                <th scope="col">Símbolo</th>
+                <th scope="col">Posição</th>
+                <th scope="col">Direção</th>
+                <th scope="col">Giro (°)</th>
+                <th scope="col">Espelhar</th>
+                <th scope="col" title="Tamanho do símbolo neste modelo">Símbolo (%)</th>
+                <th scope="col" title="Deslocamento horizontal do símbolo">Desl. H (mm)</th>
+                <th scope="col" title="Deslocamento vertical do símbolo">Desl. V (mm)</th>
+                <th scope="col">Fonte</th>
+                <th scope="col">Cópias</th>
+                <th scope="col">Letra</th>
+                <th scope="col"><span class="sr">Ações</span></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <datalist id="angulos"><option value="0"><option value="90"><option value="180"><option value="270"><option value="45"><option value="-45"></datalist>
+      </details>
+
+      <details open>
+        <summary>Molde</summary>
+        <div class="grade-campos">
+          <label>Largura (cm)<input type="number" data-g="w" data-cm step="0.1"></label>
+          <label>Altura (cm)<input type="number" data-g="h" data-cm step="0.1"></label>
+          <label>Distância mínima do topo e do rodapé (cm)<input type="number" data-g="mt" data-cm step="0.1"></label>
+          <label>Margem lateral (cm)<input type="number" data-g="side" data-cm step="0.1"></label>
+          <label>Espaço entre símbolo e texto (cm)<input type="number" data-g="gap" data-cm step="0.1"></label>
+        </div>
+      </details>
+
+      <details open>
+        <summary>Texto</summary>
+        <div class="grade-campos">
+          <label>Fonte (todos os modelos)<select data-g="font" id="fonte-global"></select></label>
+          <label>Tamanho da palavra (% do máximo que cabe)
+            <span class="faixa"><input type="range" data-g="textPct" min="50" max="200" step="1" aria-label="Tamanho da palavra, controle deslizante"><input type="number" data-g="textPct" min="50" max="200" step="1" aria-label="Tamanho da palavra em porcentagem"></span>
+          </label>
+          <label>Espaço entre letras (milésimos de em)<input type="number" data-g="tracking" step="10"></label>
+          <label>Distância de leitura (cm)<input type="number" data-g="distancia" step="5" min="10"></label>
+          <label class="check"><input type="checkbox" data-g="mesmoTamanho"> Mesmo tamanho de letra em todos os modelos</label>
+          <label class="check"><input type="checkbox" data-g="maiusculas"> Converter o texto para maiúsculas</label>
+        </div>
+        <p class="aviso-fixo" id="aviso-fonte" role="note"></p>
+      </details>
+
+      <details open>
+        <summary>Símbolo</summary>
+        <div class="grade-campos">
+          <label>Largura (cm)<input type="number" data-g="symW" data-cm step="0.1"></label>
+          <label>Comprimento (% da altura útil)<input type="number" data-g="symPct" min="5" max="100" step="1"></label>
+          <label>Espessura da haste ou do traço (cm)<input type="number" data-g="symThick" data-cm step="0.1"></label>
+          <label>Altura da ponta da seta (cm)<input type="number" data-g="symHead" data-cm step="0.1"></label>
+        </div>
+        <p class="dica">Acima ou abaixo do texto, o comprimento vale sobre metade da altura útil. Círculo, quadrado, X, check e estrela usam o menor valor entre largura e comprimento.</p>
+      </details>
+
+      <details>
+        <summary>Acabamento e folha</summary>
+        <div class="grade-campos">
+          <label>Estilo das formas<select data-g="style" id="estilo"></select></label>
+          <label>Linha de corte do molde<select data-g="cut" id="corte"></select></label>
+          <label>Espaço entre moldes na folha (cm)<input type="number" data-g="folhaGap" data-cm step="0.1"></label>
+          <label class="check"><input type="checkbox" data-g="dots"> Pontilhado nas setas e nas palavras</label>
+          <label class="check"><input type="checkbox" data-g="scale"> Régua de 5 cm no rodapé</label>
+          <label class="check"><input type="checkbox" data-g="numerar"> Numerar as folhas</label>
+        </div>
+      </details>
+
+      <details open>
+        <summary>Salvar e compartilhar</summary>
+        <div class="botoes">
+          <button type="button" id="btn-salvar">Salvar como padrão</button>
+          <button type="button" id="btn-padrao">Voltar ao padrão salvo</button>
+          <button type="button" id="btn-originais">Valores originais</button>
+        </div>
+        <div class="linha">
+          <label for="predef">Modelo pronto</label>
+          <select id="predef"></select>
+          <button type="button" id="btn-predef">Aplicar</button>
+        </div>
+        <div class="botoes">
+          <button type="button" id="btn-exportar">Exportar configuração (JSON)</button>
+          <label class="botao-arquivo">Importar configuração (JSON)<input type="file" id="arquivo" accept="application/json,.json"></label>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </details>
+    </section>
+
+    <section class="previa" aria-label="Prévia das folhas">
+      <div class="previa-barra">
+        <p id="resumo"></p>
+        <label>Zoom <input type="range" id="zoom" min="30" max="100" step="5" value="60"></label>
+      </div>
+      <ul id="avisos" class="avisos" aria-live="polite"></ul>
+      <div id="folhas" class="folhas"></div>
+    </section>
+  </main>
+
+  <div id="impressao" aria-hidden="true"></div>
+
+  <script src="dados/glifos.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

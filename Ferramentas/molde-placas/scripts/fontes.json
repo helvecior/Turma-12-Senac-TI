@@ -1,0 +1,19 @@
+{
+  "caracteres": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ÁÀÂÃÄÇÉÈÊËÍÌÎÏÑÓÒÔÕÖÚÙÛÜáàâãäçéèêëíìîïñóòôõöúùûü .,;:!?¡¿-–—/\\()[]&+%#@*='\"°ºª$_<>",
+  "fontes": [
+    { "chave": "bigsolid", "nome": "Big Shoulders Display (estreita, letra maior)", "tipo": "inteira",
+      "pacote": "big-shoulders-display", "arquivo": "files/big-shoulders-display-latin-900-normal.woff" },
+    { "chave": "oswald", "nome": "Oswald (estreita)", "tipo": "inteira",
+      "pacote": "oswald", "arquivo": "files/oswald-latin-700-normal.woff" },
+    { "chave": "bebas", "nome": "Bebas Neue (estreita)", "tipo": "inteira",
+      "pacote": "bebas-neue", "arquivo": "files/bebas-neue-latin-400-normal.woff" },
+    { "chave": "big", "nome": "Big Shoulders Stencil (estêncil)", "tipo": "estencil",
+      "pacote": "big-shoulders-stencil-display", "arquivo": "files/big-shoulders-stencil-display-latin-900-normal.woff" },
+    { "chave": "classica", "nome": "Estêncil clássica (derivada da Allerta Stencil)", "tipo": "estencil",
+      "pacote": "allerta-stencil", "arquivo": "files/allerta-stencil-latin-400-normal.woff" },
+    { "chave": "saira", "nome": "Saira Stencil One (estêncil)", "tipo": "estencil",
+      "pacote": "saira-stencil-one", "arquivo": "files/saira-stencil-one-latin-400-normal.woff" },
+    { "chave": "blackops", "nome": "Black Ops One (estêncil)", "tipo": "estencil",
+      "pacote": "black-ops-one", "arquivo": "files/black-ops-one-latin-400-normal.woff" }
+  ]
+}
