@@ -9,7 +9,7 @@ Abaixo de cada pedido há um resumo do que foi feito.
 
 ## Parte 1: chat no Claude (claude.ai)
 
-Os pedidos 1 a 8 não estão copiados palavra por palavra: o resumo vem da seção “Histórico resumido dos pedidos” do `HANDOFF.md`, escrito no fim desse chat. O briefing completo foi guardado no commit `633fdab`, em `Ferramentas/molde-placas-handoff/HANDOFF.md`.
+Os pedidos 1 a 8 não estão copiados palavra por palavra: o resumo vem da seção “Histórico resumido dos pedidos” do `HANDOFF.md`, escrito no fim desse chat. O briefing completo está no commit `633fdab`, em `Ferramentas/molde-placas-handoff/HANDOFF.md` (a pasta foi apagada depois; veja o pedido 12).
 
 ### 1. Moldes de SAÍDA e ENTRADA
 
@@ -97,3 +97,9 @@ Atualize a pasta prompts-usados como os chats usados para a criação dessa feat
 > **Resposta:** a ferramenta não depende de `Ferramentas/molde-placas-handoff/`. Nenhum arquivo é lido de lá. O protótipo virou `js/layout.js` e os scripts, e os contornos das letras foram substituídos por `dados/glifos.js`, com resultado conferido como idêntico nas 8 letras antigas. O que a pasta ainda guarda é o histórico: o briefing e os PDFs de exemplo. Ela pode ser apagada sem perda, porque continua no histórico do Git (commit `633fdab`).
 >
 > **Resultado:** este arquivo.
+
+### 12. Apagar a pasta do handoff
+
+pode apagar a pasta do handoff e ajustar o README
+
+> **Resultado:** a pasta `Ferramentas/molde-placas-handoff/` foi apagada. O README da ferramenta passou a apontar para este arquivo e para a pasta no histórico do Git (commit `633fdab`), onde continuam o briefing, o protótipo e os PDFs de exemplo.

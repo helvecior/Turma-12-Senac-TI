@@ -92,7 +92,7 @@ pip install fonttools brotli
 python scripts/extrair_glifos.py
 ```
 
-Não há kerning: o espaço entre letras é o avanço de cada letra mais o valor de “espaço entre letras”. A pasta `../molde-placas-handoff` guarda o protótipo original e o briefing que deram origem a esta ferramenta.
+Não há kerning: o espaço entre letras é o avanço de cada letra mais o valor de “espaço entre letras”. Os pedidos que deram origem à ferramenta estão em [`Materiais/prompts-usados/prompt-ferramenta-molde-placas.md`](../../Materiais/prompts-usados/prompt-ferramenta-molde-placas.md). O protótipo original, o briefing (`HANDOFF.md`) e os PDFs de exemplo ficaram no histórico do Git: [pasta `molde-placas-handoff` no commit `633fdab`](https://github.com/helvecior/Turma-12-Senac-TI/tree/633fdab/Ferramentas/molde-placas-handoff).
 
 ## Publicação (para o professor)
 
