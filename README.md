@@ -16,7 +16,9 @@ git remote -v
 
 Descrição: Este acervo reúne os enunciados, os modelos e os materiais de estudo da Turma 12 de Técnico em Informática do Senac. Escolha a unidade curricular na tabela para abrir o índice de tarefas.
 
+<!-- atualizar-readme:materiais:inicio -->
 **Materiais da turma** · [UC01](./UC01/README.md) · [UC02](./UC02/README.md) · [UC03](./UC03/README.md) · [UC04](./UC04/README.md)
+<!-- atualizar-readme:materiais:fim -->
 
 [Unidades curriculares](#unidades-curriculares) · [Avisos e links importantes](#avisos-e-links-importantes) · [Recurso didático complementar](#recurso-didático-complementar) · [Guia de Git e GitHub](#guia-de-git-e-github) · [AVA da turma](https://ava.mg.senac.br/edu/course/view.php?id=18936)
 
@@ -32,6 +34,7 @@ O curso tem 16 unidades. As UCs com pasta publicada têm um link no índice. O [
 Se a própria **entrega** estiver no GitHub, registre o link em `Entregas/`, junto com o nome do trabalho. A finalidade do arquivo determina a pasta.
 ## Unidades curriculares
 
+<!-- atualizar-readme:unidades:inicio -->
 | Pasta | Título da unidade curricular |
 | --- | --- |
 | [UC01](./UC01/) | Planejar e executar a montagem de computadores |
@@ -50,6 +53,7 @@ Se a própria **entrega** estiver no GitHub, registre o link em `Entregas/`, jun
 | UC14 | Elaborar design de interação para aplicações web |
 | UC15 | Desenvolver e organizar elementos estruturais de sites |
 | UC16 | Projeto Integrador Assistente de Desenvolvimento de Aplicativos Computacionais |
+<!-- atualizar-readme:unidades:fim -->
 
 ## Avisos e links importantes
 
