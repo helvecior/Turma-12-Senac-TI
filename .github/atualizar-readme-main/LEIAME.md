@@ -16,7 +16,7 @@ Quem faz o trabalho é o script [`atualizar_readme.py`](./atualizar_readme.py), 
 | `workflow_run` | O workflow **Criar tarefa** termina com sucesso na `main`. É necessário porque um push feito por um workflow com o `GITHUB_TOKEN` não dispara outros workflows, então o gatilho `push` não veria a tarefa nova. |
 | `workflow_dispatch` | Manualmente, em **Actions → Atualizar README principal → Run workflow**. |
 
-Se nada mudou, o workflow termina sem commit. Quando muda, o commit sai em nome de `github-actions[bot]` com a mensagem `docs: atualiza a lista de UCs e a contagem de atividades no README principal`. Esse commit não dispara o workflow de novo, pelo mesmo motivo do `GITHUB_TOKEN` citado acima.
+Se nada mudou (por exemplo, um push que mexe numa UC sem adicionar nem remover arquivos de atividades), o workflow termina **com sucesso** e sem commit, deixando o aviso de validação "Nenhuma modificação: não foram adicionados ou removidos arquivos de atividades..." no resumo da execução. Esse aviso usa o comando `::notice::` do GitHub Actions, que mostra uma mensagem informativa sem marcar a execução como erro. Quando muda, o commit sai em nome de `github-actions[bot]` com a mensagem `docs: atualiza a lista de UCs e a contagem de atividades no README principal`. Esse commit não dispara o workflow de novo, pelo mesmo motivo do `GITHUB_TOKEN` citado acima.
 
 ## Como o script decide o que escrever
 
