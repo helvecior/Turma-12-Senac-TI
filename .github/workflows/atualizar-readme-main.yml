@@ -57,8 +57,14 @@ jobs:
         env:
           BRANCH: ${{ github.event_name == 'workflow_run' && github.event.repository.default_branch || github.ref_name }}
         run: |
+          # "git diff --quiet" termina com código 0 quando o README.md não mudou.
+          # Nesse caso não há o que publicar: em vez de tentar um commit vazio (que daria erro),
+          # o passo deixa um aviso de validação (::notice::) e termina com sucesso (exit 0).
+          # O aviso aparece em azul no resumo da execução, na aba Actions, sem marcar falha.
           if git diff --quiet -- README.md; then
-            echo "Nada mudou no README.md: nenhum commit necessário."
+            MSG="Nenhuma modificação: não foram adicionados ou removidos arquivos de atividades, então o README principal continua igual."
+            echo "::notice title=README sem mudanças::$MSG"
+            echo "✅ $MSG" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           git config user.name "github-actions[bot]"
