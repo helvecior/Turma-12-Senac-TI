@@ -184,3 +184,41 @@ Eu quero que você refaça o processo de juntar os arquivos na main de uma manei
 pode renomear o arquivo do workflow agora que está tudo pronto.
 
 > **Resultado:** `.github/workflows/createUCdirectory.yml` passou a se chamar `.github/workflows/criar-tarefa.yml`. O link direto do workflow, o LEIAME, o PROCESSOS-WORKFLOW e o script foram atualizados; as citações antigas nos arquivos de prompts foram mantidas como registro.
+
+## 22. Estou tendo problemas
+
+Estou tendo problemas
+
+> **Resultado:** sem diagnóstico. Na hora, os commits e as execuções do Actions estavam normais. Foram pedidos detalhes (onde aconteceu, o que foi feito e a mensagem de erro); a hipótese era a `main` local divergente depois do push forçado de 04/12. Os detalhes não chegaram, e o problema ficou em aberto. Este pedido veio antes do item 21, na ordem real da conversa.
+
+## 23. Apagar a branch v3
+
+pode apagar a branch v3
+
+> **Resultado:** a sessão não conseguiu apagar a branch: `git push origin --delete` caiu com "unexpected disconnect" e a API do GitHub recusou com 403 ("Write access to this GitHub API path is not permitted through this proxy"). O Helvecio apagou `v3/workflow-versao-claude` manualmente no GitHub.
+
+## 24. Relatório da sessão
+
+Gere um relatório em Markdown do que foi trabalhado nesta sessão, com estas seções:
+
+1. Objetivo geral: o que a gente estava tentando fazer.
+2. Tema/aula atual: qual tema da Turma 12 está em andamento e em que ponto parou.
+3. O que foi feito: lista de entregas, com o nome e o caminho de cada arquivo criado ou alterado no repositório (principalmente em `materiais/` e na pasta de prompts).
+4. Prompts: os prompts usados ou criados, na íntegra, e em qual documento de tema cada um deveria estar registrado.
+5. Decisões e preferências: padrões combinados (formato dos materiais, idioma, estilo, nomes de pastas, workflows do GitHub etc.).
+6. Pendências: o que ficou por fazer, em ordem de prioridade.
+7. Problemas conhecidos: erros, bugs ou coisas que não funcionaram, e o que já foi tentado.
+
+Seja objetivo e não resuma os prompts: copie o texto completo.
+
+> **Resultado:** relatório `relatorio-sessao-copilot-cli.md` com as sete seções, os pedidos 1 a 24 na íntegra e as instruções fixas do Copilot. Ficou fora do repositório; serviu de base para registrar os itens 22 a 24 aqui.
+
+## 25. Registrar os pedidos que faltavam e revisar a convivência dos workflows
+
+Cada pedido numerado será um commit:
+
+1. Sim pode atualizar o arquivo dos prompts do workflow.
+2. Revise os workflows convivem bem
+   1. caso você tenha alguma sugestão de otimização ou melhoria de algum dos workflows, mande aqui para mim.
+
+> **Resultado:** os itens 22 a 24 foram registrados neste arquivo (commit 1). A revisão de `criar-tarefa.yml` com `atualizar-readme-main.yml` não encontrou problema real (gatilhos, push concorrente, permissões e `concurrency`), então não houve commit 2. As sugestões de melhoria foram enviadas ao Helvecio para ele decidir, sem serem aplicadas.
