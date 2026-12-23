@@ -63,3 +63,11 @@ Como cada UC terá várias tarefas, e como parte delas não tem ainda, faremos u
 Se você conseguir acessar sites, você pode acessar o site que tem as UC's com seus arquivos dentro e fazer a organização para mim, nas uc's 1 e 2, os arquivos estão no site [https://ava.mg.senac.br/edu/course/view.php?id=18936](https://ava.mg.senac.br/edu/course/view.php?id=18936).
 
 Nas atividades da uc3, alguns arquivos estão em repositorios publicado no git hub, la no site do ava tem os links para os repositorios.
+
+## Criar a descrição do repositório
+
+crie uma descrição para o repositorio do projeto, por favor
+
+> **Resultado:** foi escrita a descrição para o campo **About** da página do repositório no GitHub, com base no README principal e nas pastas publicadas. O Claude não tem permissão para alterar as configurações do repositório, então o texto precisa ser colado manualmente em **About → ⚙️ → Description**:
+>
+> Acervo da Turma 12 do curso Técnico em Informática do Senac: enunciados, materiais de estudo e entregas, organizados por unidade curricular (UC), com guia de Git e GitHub.
